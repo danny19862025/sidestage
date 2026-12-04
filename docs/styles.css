@@ -760,7 +760,17 @@ kbd {
   font-family: inherit; font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer;
 }
-.code-step pre { margin: 0; padding: 0.8rem 0.95rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.55; color: #e8edff; }
+.code-step pre {
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #e8edff;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.code-step + .install-note { margin-top: 0.75rem; }
 
 /* =========================================================
    Floating Bottom Reveal HUD (Auto-Slide Controls)
@@ -932,6 +942,11 @@ kbd {
   .cards-3, .cards-2, .shot-row-win, .shot-row-4, .arch-split, .dl-grid, .overview-grid {
     grid-template-columns: 1fr;
   }
+  .topbar { left: 12px; right: 12px; gap: 0.35rem; }
+  .topbar-right { gap: 0.3rem; }
+  .version-pill { display: none; }
+  .deck-hud { max-width: calc(100vw - 24px); padding: 0.35rem 0.45rem; gap: 0.3rem; }
+  .hud-speed-btn { display: none; }
   .slide { padding: 72px 16px 86px; align-items: flex-start; }
   .desktop-frame { flex-direction: column; height: auto; }
   .sim-sidebar { width: 100%; max-height: 260px; }

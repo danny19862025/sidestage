@@ -149,7 +149,10 @@
   document.querySelectorAll('[data-go-slide]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.getAttribute('data-go-slide'));
-      if (!Number.isNaN(target)) goToSlide(target);
+      if (!Number.isNaN(target)) {
+        goToSlide(target);
+        if (target === 7 && isPlaying) setPlaying(false);
+      }
     });
   });
 
@@ -586,6 +589,11 @@
   document.getElementById('lightboxBackdrop')?.addEventListener('click', closeLightbox);
 
   /* 7. OS & Distro Switcher (Slide 8) */
+  const installBox = document.querySelector('.install-box');
+  installBox?.addEventListener('pointerdown', () => {
+    if (isPlaying) setPlaying(false);
+  });
+
   const osTabs = document.querySelectorAll('.os-tab[data-os]');
   const osPanels = document.querySelectorAll('.os-panel[data-os-panel]');
   osTabs.forEach((tab) => {
@@ -608,23 +616,23 @@
     },
     debian: {
       label: '1. Debian / Ubuntu / Linux Mint dependencies',
-      cmd: 'sudo apt install build-essential git curl pkg-config libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh',
+      cmd: 'sudo apt install build-essential git curl pkg-config libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     fedora: {
       label: '1. Fedora dependencies',
-      cmd: 'sudo dnf install gcc gcc-c++ make git curl pkgconf-pkg-config libxkbcommon-devel mesa-libGL-devel mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh',
+      cmd: 'sudo dnf install gcc gcc-c++ make git curl pkgconf-pkg-config libxkbcommon-devel mesa-libGL-devel mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     opensuse: {
       label: '1. openSUSE dependencies',
-      cmd: 'sudo zypper install gcc gcc-c++ make git curl pkg-config libxkbcommon-devel Mesa-libGL-devel Mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh',
+      cmd: 'sudo zypper install gcc gcc-c++ make git curl pkg-config libxkbcommon-devel Mesa-libGL-devel Mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     gentoo: {
       label: '1. Gentoo dependencies',
-      cmd: 'sudo emerge --ask --noreplace dev-vcs/git net-misc/curl x11-libs/libxkbcommon media-libs/mesa dev-libs/wayland x11-libs/libX11\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh',
+      cmd: 'sudo emerge --ask --noreplace dev-vcs/git net-misc/curl x11-libs/libxkbcommon media-libs/mesa dev-libs/wayland x11-libs/libX11\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     void: {
       label: '1. Void Linux dependencies',
-      cmd: 'sudo xbps-install -S base-devel git curl pkg-config libxkbcommon-devel MesaLib-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh',
+      cmd: 'sudo xbps-install -S base-devel git curl pkg-config libxkbcommon-devel MesaLib-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
   };
 
@@ -636,7 +644,11 @@
       if (isPlaying) setPlaying(false);
       const info = distroCommands[pill.getAttribute('data-distro')];
       if (!info) return;
-      distroPills.forEach((p) => p.classList.toggle('active', p === pill));
+      distroPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
       if (distroCmdLabel) distroCmdLabel.textContent = info.label;
       if (distroCode) distroCode.textContent = info.cmd;
     });
@@ -644,6 +656,7 @@
 
   document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      if (isPlaying) setPlaying(false);
       const el = document.getElementById(btn.getAttribute('data-copy-target') || '');
       if (!el) return;
       try {

@@ -35,7 +35,7 @@
     </div>
 
     <div class="topbar-center">
-      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 08 · Overview</span>
+      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 09 · Overview</span>
     </div>
 
     <div class="topbar-right">
@@ -408,14 +408,14 @@
                 <h3>Windows Installer</h3>
                 <p>User-level install, Start menu shortcuts, optional launch at sign-in.</p>
                 <code>Sidestage-Setup-0.3.0.exe</code>
-                <a href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Installer ↗</a>
+                <a href="https://github.com/danny19862025/sidestage/releases/download/v0.3.0/Sidestage-Setup-0.3.0.exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Installer ↓</a>
               </div>
               <div class="dl-card">
                 <span class="dl-meta">Zero installation · Single binary</span>
                 <h3>Windows Portable</h3>
                 <p>Drop anywhere and run — ideal for quick trials or portable setups.</p>
                 <code>sidestage-windows-x64-portable.exe</code>
-                <a href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Download Portable ↗</a>
+                <a href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Download Portable ↓</a>
               </div>
             </div>
             <p class="install-note">
@@ -426,12 +426,12 @@
           <!-- Linux -->
           <div class="os-panel" data-os-panel="linux">
             <div class="distro-pills" role="tablist" aria-label="Linux distribution">
-              <button class="distro-pill active" data-distro="arch" type="button">Arch Linux</button>
-              <button class="distro-pill" data-distro="debian" type="button">Debian / Ubuntu</button>
-              <button class="distro-pill" data-distro="fedora" type="button">Fedora</button>
-              <button class="distro-pill" data-distro="opensuse" type="button">openSUSE</button>
-              <button class="distro-pill" data-distro="gentoo" type="button">Gentoo</button>
-              <button class="distro-pill" data-distro="void" type="button">Void Linux</button>
+              <button class="distro-pill active" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
+              <button class="distro-pill" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
+              <button class="distro-pill" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
+              <button class="distro-pill" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
+              <button class="distro-pill" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
+              <button class="distro-pill" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
             </div>
 
             <div class="code-step">
@@ -445,11 +445,14 @@ rustup default stable</code></pre>
 
             <div class="code-step">
               <div class="code-head">
-                <span>2. Clone, build &amp; install for your user (no root)</span>
+                <span>2. Clone (or update), build &amp; install for your user (no root)</span>
                 <button class="copy-btn" data-copy-target="linuxInstallCode" type="button">Copy</button>
               </div>
-              <pre><code id="linuxInstallCode">git clone https://github.com/danny19862025/sidestage && cd sidestage && scripts/install-linux.sh</code></pre>
+              <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi && sidestage/scripts/install-linux.sh'</code></pre>
             </div>
+            <p class="install-note">
+              <strong>Post-install:</strong> Ensure <code>~/.local/bin</code> is in your <code>PATH</code>. On GNOME Wayland, log out and back in once so the extension loads.
+            </p>
           </div>
         </div>
       </div>
