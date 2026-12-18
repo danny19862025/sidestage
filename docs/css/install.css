@@ -1,0 +1,237 @@
+/* Install, more apps and the screenshot lightbox. */
+/* Install */
+.os-tabs,
+.distros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ky-pad);
+}
+
+.dl {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+  padding: 28px;
+  background: var(--ky-panel);
+}
+
+.dl.featured {
+  box-shadow: inset 0 var(--ky-rule) var(--ky-lime);
+}
+
+.dl h3 {
+  margin: 0;
+  font-size: var(--ky-h3);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.dl p,
+.dl-meta {
+  margin: 0;
+  color: var(--ky-g2);
+}
+
+.dl-meta {
+  font-size: var(--ky-label);
+  text-transform: uppercase;
+}
+
+.dl.featured .dl-meta {
+  color: var(--ky-lime);
+}
+
+.dark code {
+  background: rgba(244, 244, 232, 0.08);
+  color: var(--ky-paper);
+}
+
+.note {
+  margin: 24px 0 0;
+  color: var(--ky-g2);
+}
+
+.note strong {
+  color: var(--ky-paper);
+}
+
+.code {
+  margin-bottom: 16px;
+  border: var(--ky-hair) solid var(--ky-line-dark);
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: var(--ky-hair) solid var(--ky-line-dark);
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  color: var(--ky-g2);
+}
+
+.code pre {
+  margin: 0;
+  padding: 16px 14px;
+  overflow-x: auto;
+  background: var(--ky-ink2);
+}
+
+.code pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--ky-small);
+  line-height: 1.7;
+}
+
+.copy {
+  border: var(--ky-hair) solid var(--ky-line-dark);
+  background: transparent;
+  color: var(--ky-paper);
+  padding: 4px 10px;
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--ky-dur-hover) var(--ky-ease-wipe), color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.copy:hover {
+  background: var(--ky-lime);
+  color: var(--ky-ink);
+}
+
+/* More apps */
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 56px 0 0;
+  padding-bottom: 12px;
+  border-bottom: var(--ky-hair) solid var(--ky-ink);
+  font-size: var(--ky-small);
+  font-weight: 500;
+  color: var(--ky-g1);
+}
+
+.group-head .mono {
+  color: var(--ky-ink);
+  font-size: var(--ky-ui);
+  text-transform: uppercase;
+  box-shadow: inset 0 calc(-1 * var(--ky-rule)) var(--ky-lime);
+}
+
+.apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 2fr 0.6fr 0.4fr;
+  gap: 8px var(--ky-pad);
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: var(--ky-hair) solid var(--ky-line);
+}
+
+.app p {
+  margin: 0;
+  color: var(--ky-g3);
+}
+
+.app-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-image: linear-gradient(var(--ky-lime), var(--ky-lime));
+  background-size: 0 var(--ky-rule);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.app-name:hover {
+  background-size: 100% var(--ky-rule);
+}
+
+.app-os,
+.app-gh {
+  font-size: var(--ky-ui);
+  color: var(--ky-g1);
+  text-transform: uppercase;
+}
+
+.app-gh {
+  justify-self: end;
+  font-family: var(--ky-font-mono);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.92);
+}
+
+.lightbox-content {
+  position: relative;
+  margin: 0;
+  max-width: min(1200px, 100%);
+}
+
+.lightbox-content img {
+  max-height: 82vh;
+  width: auto;
+  margin: 0 auto;
+}
+
+.lightbox-content figcaption {
+  margin-top: 12px;
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  color: var(--ky-g2);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: var(--ky-hair) solid var(--ky-g2);
+  background: transparent;
+  color: var(--ky-paper);
+  font-size: 20px;
+  cursor: pointer;
+}
+

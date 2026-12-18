@@ -1,0 +1,53 @@
+/* Design tokens: InstaLanding design system KYMA, kyma@1.0.0
+   Source: InstaLanding.ai (https://instalanding.ai), released under the MIT
+   License. Specimen: https://instalanding.ai/systems/kyma/specimen.html
+   Vendored subset. Lime is a signal on dark grounds only: on paper it
+   fails contrast, so there it is used for rules and markers, never text. */
+:root {
+  --ky-ink: #050505;
+  --ky-ink2: #0f0f11;
+  --ky-panel: #1c1e19;
+  --ky-paper: #f4f4e8;
+  --ky-paper2: #ffffed;
+  --ky-lime: #d1ff00;
+  --ky-lime-hi: #e3ff58;
+
+  --ky-g1: #686868;
+  --ky-g2: #bcbcbc;
+  --ky-g3: #3d3d3d;
+  --ky-line: rgba(156, 156, 156, 0.18);
+  --ky-line-dark: rgba(156, 156, 156, 0.22);
+
+  --ky-font-head: "TASA Orbiter", "Inter Tight", Inter, "Helvetica Neue", Arial, sans-serif;
+  --ky-font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+
+  --ky-display: clamp(44px, 6vw, 96px);
+  --ky-h2: clamp(36px, 4vw, 64px);
+  --ky-h3: clamp(22px, 2vw, 30px);
+  --ky-lead: 19px;
+  --ky-text: 15px;
+  --ky-small: 13px;
+  --ky-ui: 12px;
+  --ky-label: 11px;
+
+  --ky-hair: 1px;
+  --ky-rule: 2px;
+  --ky-focus: 2px;
+  --ky-round: 50%;
+
+  --ky-ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --ky-dur-hover: 300ms;
+  --ky-dur-fill: 450ms;
+
+  --ky-max: 1360px;
+  --ky-pad: 40px;
+  --ky-bar: 60px;
+  --ky-sec: 130px;
+}
+
+@media (max-width: 980px) {
+  :root {
+    --ky-pad: 16px;
+    --ky-sec: 88px;
+  }
+}

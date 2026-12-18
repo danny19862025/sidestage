@@ -1,131 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sidestage — Modern Reveal Showcase</title>
-  <meta name="description" content="Interactive Reveal showcase for Sidestage — a fast, native edge sidebar for Windows 11 and Linux (KDE Plasma & GNOME) built in Rust." />
+  <title>Sidestage — Edge sidebar for Windows 11 and Linux</title>
+  <meta name="description" content="Sidestage is an edge sidebar for Windows 11 and Linux (KDE Plasma &amp; GNOME): favourite apps in expandable sections, minimized windows as one-click preview cards. Open source, built in Rust." />
   <link rel="icon" type="image/svg+xml" href="assets/sidestage.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400..700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/install.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/demo-window.css" />
+  <link rel="stylesheet" href="css/demo.css" />
 </head>
 <body>
-  <!-- Auto-slide top timer bar -->
-  <div class="autoslide-bar" aria-hidden="true">
-    <div class="autoslide-fill" id="autoSlideFill"></div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Ambient background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-grid"></div>
-  </div>
+  <div class="gridlines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i></div></div>
 
-  <!-- Minimal Floating Top Bar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="brand-btn" id="brandHomeBtn" type="button" title="Go to first slide">
-        <img src="assets/sidestage.svg" alt="" width="28" height="28" class="brand-icon" />
-        <span class="brand-name">Sidestage</span>
-        <span class="version-pill">v0.3.0</span>
-      </button>
-    </div>
-
-    <div class="topbar-center">
-      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 09 · Overview</span>
-    </div>
-
-    <div class="topbar-right">
-      <button class="icon-btn" id="overviewToggleBtn" type="button" title="Slide Overview (O)" aria-label="Toggle slide overview">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-      </button>
-      <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-      <button class="icon-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-        </svg>
-      </button>
-      <a href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-        GitHub ↗
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top" aria-label="Sidestage home">
+        <img src="assets/sidestage.svg" alt="" width="24" height="24" />
+        <span>Sidestage</span>
       </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#more">More apps</a>
+      </nav>
+      <a class="top-gh" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </header>
 
-  <!-- Main Reveal Viewport -->
-  <main class="reveal-deck" id="revealDeck" aria-live="polite">
-    <!-- SLIDE 1: Hero Reveal -->
-    <section class="slide active" data-title="Overview" data-index="0">
-      <div class="slide-inner slide-hero">
-        <div class="hero-badge reveal-item" style="--d: 0ms">
-          <span class="pulse-dot"></span>
-          <span>Open Source · Built in Rust &amp; egui · Windows 11 &amp; Linux</span>
+  <main id="main">
+    <!-- Hero + working demo -->
+    <section class="sec dark hero" id="top">
+      <div class="wrap">
+        <div class="lbl"><span class="n">[01]</span><span class="t">Edge sidebar · Windows 11 &amp; Linux</span></div>
+        <h1 class="h display">Your desktop,<br />staged <span class="b">[your way]</span>.</h1>
+
+        <div class="hero-grid">
+          <p class="lead">An edge sidebar inspired by macOS Stage Manager — without hijacking your workflow. Keep <strong>favourite apps</strong> in expandable sections at the top and <strong>minimized windows</strong> as one-click preview cards underneath.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer"><span>Download v0.3.1</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="link" href="#install">Install guide <span class="sq" aria-hidden="true">→</span></a>
+          </div>
         </div>
 
-        <h1 class="hero-title reveal-item" style="--d: 90ms">
-          Your desktop,<br />
-          <span class="gradient-text">staged your way.</span>
-        </h1>
-
-        <p class="hero-subtitle reveal-item" style="--d: 180ms">
-          An edge sidebar inspired by macOS Stage Manager — without hijacking your workflow.
-          Keep <strong>favourite apps</strong> in expandable sections at the top and <strong>minimized windows</strong> as one-click preview cards underneath.
-        </p>
-
-        <div class="hero-pill-row reveal-item" style="--d: 260ms">
-          <span>✓ Never hides open windows</span>
-          <span>✓ Live DWM &amp; Wayland snapshots</span>
-          <span>✓ Zero focus stealing</span>
-          <span>✓ MIT Licensed</span>
-        </div>
-
-        <div class="hero-cta reveal-item" style="--d: 340ms">
-          <a href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Download v0.3.0
-          </a>
-          <button class="btn btn-secondary btn-lg" type="button" data-go-slide="1">
-            Try Live Demo →
-          </button>
-          <button class="btn btn-ghost btn-lg" type="button" data-go-slide="7">
-            Install Guide
-          </button>
-        </div>
+        <ul class="facts" aria-label="Key facts">
+          <li><span class="mono">Open windows</span>Never hides open windows</li>
+          <li><span class="mono">Previews</span>Live DWM &amp; Wayland snapshots</li>
+          <li><span class="mono">Focus</span>Zero focus stealing</li>
+          <li><span class="mono">Licence</span>MIT · Open source · Rust &amp; egui</li>
+        </ul>
       </div>
     </section>
 
-    <!-- SLIDE 2: Interactive Live Sidestage Simulator -->
-    <section class="slide" data-title="Live Demo" data-index="1">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Interactive Preview</span>
-            <h2>Experience Sidestage right in your browser</h2>
-          </div>
-          <div class="demo-controls">
-            <button class="chip-btn active" id="demoDarkBtn" type="button">Dark</button>
-            <button class="chip-btn" id="demoLightBtn" type="button">Light</button>
-            <button class="chip-btn" id="demoEdgeBtn" type="button">Edge: Left</button>
-            <button class="chip-btn" id="demoAutohideBtn" type="button">Auto-hide: Off</button>
-          </div>
+    <section class="sec dark demo-sec" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[02]</span><span class="t">Interactive preview</span></div>
+          <h2 class="h">Try Sidestage in your browser</h2>
         </div>
 
-        <div class="desktop-frame reveal-item" id="desktopFrame" style="--d: 110ms" data-edge="left" data-sidebar-theme="dark" data-autohide="false">
-          <div class="edge-hotspot" id="edgeHotspot" title="Hover edge to reveal Sidestage"></div>
+        <div class="demo-controls" role="group" aria-label="Demo settings">
+          <button class="toggle on" id="demoDarkBtn" type="button">Dark</button>
+          <button class="toggle" id="demoLightBtn" type="button">Light</button>
+          <button class="toggle" id="demoEdgeBtn" type="button">Edge: Left</button>
+          <button class="toggle" id="demoAutohideBtn" type="button">Auto-hide: Off</button>
+        </div>
+
+        <div class="desktop-frame" id="desktopFrame" data-edge="left" data-sidebar-theme="dark" data-autohide="false">
+          <div class="edge-hotspot" id="edgeHotspot" title="Point at the edge to reveal Sidestage"></div>
 
           <aside class="sim-sidebar" id="simSidebar" aria-label="Interactive Sidestage sidebar demo">
             <div class="sim-header">
@@ -135,16 +87,16 @@
               </div>
               <div class="sim-header-icons">
                 <button class="sim-icon-btn" id="simSearchToggle" type="button" title="Search (Ctrl+Alt+Space)" aria-label="Toggle search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
                 <button class="sim-icon-btn" id="simRestoreAllBtn" type="button" title="Restore all minimized" aria-label="Restore all minimized windows">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
                 </button>
               </div>
             </div>
 
             <div class="sim-search-wrap" id="simSearchWrap" hidden>
-              <input type="text" id="simSearchInput" class="sim-search-input" placeholder="Search apps &amp; windows…" autocomplete="off" />
+              <input type="text" id="simSearchInput" class="sim-search-input" placeholder="Search apps &amp; windows…" autocomplete="off" aria-label="Search apps and windows" />
               <button class="sim-search-clear" id="simSearchClear" type="button" aria-label="Clear search">×</button>
             </div>
 
@@ -153,542 +105,247 @@
               <div class="sim-divider"></div>
               <div class="sim-min-header">
                 <span class="sim-min-label">Minimized</span>
-                <span class="sim-count-pill" id="simMinCount">3</span>
+                <span class="sim-count" id="simMinCount">3</span>
               </div>
               <div class="sim-min-list" id="simMinList"></div>
             </div>
           </aside>
 
           <div class="sim-desktop">
-            <div class="sim-window" id="simActiveWindow">
+            <div class="sim-window">
               <div class="sim-win-titlebar">
-                <div class="sim-win-title">
-                  <span class="sim-win-dot" id="simActiveDot"></span>
-                  <span id="simActiveTitle">Design notes — Writer</span>
-                </div>
+                <span class="sim-win-title" id="simActiveTitle">Design notes — Writer</span>
                 <div class="sim-win-controls">
-                  <button class="win-ctrl win-min" id="simMinimizeBtn" type="button" title="Minimize to Sidestage" aria-label="Minimize active window">−</button>
+                  <button class="win-ctrl" id="simMinimizeBtn" type="button" title="Minimize to Sidestage" aria-label="Minimize active window">−</button>
                   <span class="win-ctrl" aria-hidden="true">□</span>
                   <span class="win-ctrl" aria-hidden="true">×</span>
                 </div>
               </div>
               <div class="sim-win-body" id="simActiveBody">
-                <div class="sim-win-content">
-                  <span class="sim-win-tag" id="simActiveTag">Workspace</span>
-                  <h3 id="simActiveHeading">Design notes</h3>
-                  <p id="simActiveDesc">Maximized windows respect Sidestage's reserved edge space. Click − above to send this window to the Minimized tray, or click any card to restore it.</p>
-                  <button class="sim-action-pill" id="simMinimizeActionBtn" type="button">Minimize this window →</button>
-                </div>
+                <span class="sim-win-tag" id="simActiveTag">Workspace</span>
+                <h3 id="simActiveHeading">Design notes</h3>
+                <p id="simActiveDesc">Maximized windows respect Sidestage's reserved edge space. Click − above to send this window to the Minimized tray, or click any card to restore it.</p>
+                <button class="sim-action" id="simMinimizeActionBtn" type="button">Minimize this window →</button>
               </div>
             </div>
-            <div class="sim-toast" id="simToast" aria-live="polite"></div>
           </div>
+          <div class="sim-toast" id="simToast" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: Favourites & Unified Search -->
-    <section class="slide" data-title="Favourites & Search" data-index="2">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="kicker">Favourites &amp; Search</span>
-          <h2>Organised sections, instant launch, one shortcut</h2>
-          <p>Favourites stay put whether the app is running or not — arranged cleanly in your own collapsible sections.</p>
+    <!-- Features -->
+    <section class="sec paper" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[03]</span><span class="t">Favourites &amp; search</span></div>
+          <h2 class="h">Organised sections, instant launch, one shortcut</h2>
+          <p class="sec-lead">Favourites stay put whether the app is running or not — arranged cleanly in your own collapsible sections.</p>
         </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">01</span><h3>Expandable sections</h3><p>Create, rename, reorder, collapse, and delete sections like <em>Games</em>, <em>Coding</em>, <em>Work</em>, and <em>Everyday</em>. Drag favourites to reorder or move between sections.</p></li>
+          <li class="row"><span class="row-n">02</span><h3>Apps, folders &amp; websites</h3><p>Add via the installed-apps picker (Start menu / <code>.desktop</code>) or drag shortcuts, <code>.exe</code>, <code>.lnk</code>, folders, and <code>.url</code> files straight onto the sidebar. Batch-open with <strong>Launch section</strong>.</p></li>
+          <li class="row"><span class="row-n">03</span><h3>Global search shortcut</h3><p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> to search favourites and minimized windows together. Use <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Enter</kbd> to launch or restore, and <kbd>Esc</kbd> to hand focus right back.</p></li>
+        </ol>
 
-        <div class="cards-grid cards-3">
-          <article class="glass-card reveal-item" style="--d: 100ms">
-            <div class="card-icon gradient-bg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-            <h3>Expandable Sections</h3>
-            <p>Create, rename, reorder, collapse, and delete sections like <em>Games</em>, <em>Coding</em>, <em>Work</em>, and <em>Everyday</em>. Drag favourites to reorder or move between sections.</p>
-          </article>
-
-          <article class="glass-card reveal-item" style="--d: 190ms">
-            <div class="card-icon accent-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <h3>Apps, Folders &amp; Websites</h3>
-            <p>Add via the installed-apps picker (Start menu / <code>.desktop</code>) or drag shortcuts, <code>.exe</code>, <code>.lnk</code>, folders, and <code>.url</code> files straight onto the sidebar. Batch-open with <strong>Launch section</strong>.</p>
-          </article>
-
-          <article class="glass-card reveal-item" style="--d: 280ms">
-            <div class="card-icon accent-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </div>
-            <h3>Global Search Shortcut</h3>
-            <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> to search favourites and minimized windows together. Use <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Enter</kbd> to launch or restore, and <kbd>Esc</kbd> to hand focus right back.</p>
-          </article>
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[04]</span><span class="t">Minimized windows &amp; behaviour</span></div>
+          <h2 class="h">One-click previews that stay out of your way</h2>
+          <p class="sec-lead">Sidestage only lists windows you minimize yourself, and steps aside automatically when you go fullscreen.</p>
         </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">04</span><h3>Live previews &amp; per-app stacks</h3><p>Windows 11 renders <strong>live DWM thumbnails</strong> right inside the card. KDE Plasma and GNOME capture crisp minimize-time snapshots. Multiple minimized windows from the same app automatically stack — click to expand, or right-click for <em>Restore all windows</em>.</p></li>
+          <li class="row"><span class="row-n">05</span><h3>Pause in fullscreen &amp; zero focus stealing</h3><p>When a fullscreen game or video covers the sidebar's monitor, Sidestage hides itself, its edge reveal, and its reserved space. During normal clicks, it never steals keyboard focus from your active app.</p></li>
+          <li class="row"><span class="row-n">06</span><h3>Reserved space or auto-hide</h3><p>Reserve screen space so maximized windows stop neatly at the sidebar — or turn on auto-hide so it slides away and reveals smoothly when you point at the left or right edge.</p></li>
+          <li class="row"><span class="row-n">07</span><h3>Tailored appearance &amp; single JSON config</h3><p>Adjustable width, icon size, preview height, monitor choice, HiDPI scaling, and light/dark/system themes — persisted atomically in a single <code>config.json</code>.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- SLIDE 4: Minimized Windows & Behaviour -->
-    <section class="slide" data-title="Minimized & Behaviour" data-index="3">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="kicker">Minimized Windows &amp; Behaviour</span>
-          <h2>One-click previews that stay out of your way</h2>
-          <p>Sidestage only lists windows you minimize yourself, and steps aside automatically when you go fullscreen.</p>
+    <!-- Screenshots -->
+    <section class="sec dark" id="screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[05]</span><span class="t">Windows 10 / 11</span></div>
+          <h2 class="h">Native Win32 + live DWM thumbnails</h2>
         </div>
-
-        <div class="cards-grid cards-2">
-          <article class="glass-card reveal-item" style="--d: 100ms">
-            <div class="card-icon accent-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-            </div>
-            <h3>Live Previews &amp; Per-App Stacks</h3>
-            <p>Windows 11 renders <strong>live DWM thumbnails</strong> right inside the card. KDE Plasma and GNOME capture crisp minimize-time snapshots. Multiple minimized windows from the same app automatically stack — click to expand, or right-click for <em>Restore all windows</em>.</p>
-          </article>
-
-          <article class="glass-card reveal-item" style="--d: 180ms">
-            <div class="card-icon accent-teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Pause in Fullscreen &amp; Zero Focus Stealing</h3>
-            <p>When a fullscreen game or video covers the sidebar's monitor, Sidestage hides itself, its edge reveal, and its reserved space. During normal clicks, it never steals keyboard focus from your active app.</p>
-          </article>
-
-          <article class="glass-card reveal-item" style="--d: 260ms">
-            <div class="card-icon accent-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-            </div>
-            <h3>Reserved Space or Auto-Hide</h3>
-            <p>Reserve screen space so maximized windows stop neatly at the sidebar — or turn on auto-hide so it slides away and reveals smoothly when you point at the left or right edge.</p>
-          </article>
-
-          <article class="glass-card reveal-item" style="--d: 340ms">
-            <div class="card-icon gradient-bg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-            </div>
-            <h3>Tailored Appearance &amp; Single JSON Config</h3>
-            <p>Adjustable width, icon size, preview height, monitor choice, HiDPI scaling, and light/dark/system themes — persisted atomically in a single <code>config.json</code>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: Windows 11 Screenshots -->
-    <section class="slide" data-title="Windows 11" data-index="4">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Windows 10 / 11 Showcase</span>
-            <h2>Native Win32 + Live DWM Thumbnails</h2>
-          </div>
-          <span class="hint-pill">Click any screenshot to zoom</span>
-        </div>
-
-        <div class="shot-row shot-row-win">
-          <figure class="shot-card reveal-item" style="--d: 90ms" data-lightbox-src="screenshots/windows-dark.png" data-lightbox-caption="Windows 11 — Dark theme with live DWM preview of a minimized window">
-            <div class="shot-media"><img src="screenshots/windows-dark.png" alt="Sidestage on Windows 11 dark theme" /></div>
-            <figcaption><strong>Dark Theme</strong><span>Live DWM preview card</span></figcaption>
+        <div class="shots shots-win">
+          <figure class="shot" data-lightbox-src="screenshots/windows-dark.png" data-lightbox-caption="Windows 11 — Dark theme with live DWM preview of a minimized window">
+            <button class="shot-btn" type="button" aria-label="Enlarge: Windows 11 dark theme"><img src="screenshots/windows-dark.png" alt="Sidestage on Windows 11 dark theme" loading="lazy" /></button>
+            <figcaption><strong>Dark theme</strong><span>Live DWM preview card</span></figcaption>
           </figure>
-
-          <figure class="shot-card reveal-item" style="--d: 170ms" data-lightbox-src="screenshots/windows-light.png" data-lightbox-caption="Windows 11 — Light theme matching system appearance">
-            <div class="shot-media"><img src="screenshots/windows-light.png" alt="Sidestage on Windows 11 light theme" /></div>
-            <figcaption><strong>Light Theme</strong><span>Matches system palette</span></figcaption>
+          <figure class="shot" data-lightbox-src="screenshots/windows-light.png" data-lightbox-caption="Windows 11 — Light theme matching system appearance">
+            <button class="shot-btn" type="button" aria-label="Enlarge: Windows 11 light theme"><img src="screenshots/windows-light.png" alt="Sidestage on Windows 11 light theme" loading="lazy" /></button>
+            <figcaption><strong>Light theme</strong><span>Matches system palette</span></figcaption>
           </figure>
-
-          <figure class="shot-card shot-wide reveal-item" style="--d: 250ms" data-lightbox-src="screenshots/windows-settings.png" data-lightbox-caption="Windows 11 — Settings window for organising favourites, folders, and websites">
-            <div class="shot-media"><img src="screenshots/windows-settings.png" alt="Sidestage Settings on Windows 11" /></div>
-            <figcaption><strong>Settings · Favourites &amp; Sections</strong><span>Add apps, folders, websites, or files</span></figcaption>
+          <figure class="shot shot-wide" data-lightbox-src="screenshots/windows-settings.png" data-lightbox-caption="Windows 11 — Settings window for organising favourites, folders, and websites">
+            <button class="shot-btn" type="button" aria-label="Enlarge: Sidestage Settings on Windows 11"><img src="screenshots/windows-settings.png" alt="Sidestage Settings on Windows 11" loading="lazy" /></button>
+            <figcaption><strong>Settings · Favourites &amp; sections</strong><span>Add apps, folders, websites, or files</span></figcaption>
           </figure>
         </div>
-      </div>
-    </section>
 
-    <!-- SLIDE 6: Linux Screenshots (KDE Plasma & GNOME) -->
-    <section class="slide" data-title="Linux · KDE & GNOME" data-index="5">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Linux Showcase</span>
-            <h2>KDE Plasma 6 Wayland &amp; GNOME Shell 51</h2>
-          </div>
-          <span class="hint-pill">Click any screenshot to zoom</span>
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[06]</span><span class="t">Linux</span></div>
+          <h2 class="h">KDE Plasma 6 Wayland &amp; GNOME Shell 51</h2>
         </div>
-
-        <div class="shot-row shot-row-4">
-          <figure class="shot-card reveal-item" style="--d: 80ms" data-lightbox-src="screenshots/kde-dark.png" data-lightbox-caption="KDE Plasma 6 Wayland — Dark theme with minimized windows stacked per app">
-            <div class="shot-media"><img src="screenshots/kde-dark.png" alt="Sidestage on KDE Plasma dark theme" /></div>
+        <div class="shots shots-linux">
+          <figure class="shot" data-lightbox-src="screenshots/kde-dark.png" data-lightbox-caption="KDE Plasma 6 Wayland — Dark theme with minimized windows stacked per app">
+            <button class="shot-btn" type="button" aria-label="Enlarge: KDE Plasma dark theme"><img src="screenshots/kde-dark.png" alt="Sidestage on KDE Plasma dark theme" loading="lazy" /></button>
             <figcaption><strong>KDE Plasma · Stacked</strong><span>Exclusive layer-shell zone</span></figcaption>
           </figure>
-
-          <figure class="shot-card reveal-item" style="--d: 150ms" data-lightbox-src="screenshots/kde-expanded-stack.png" data-lightbox-caption="KDE Plasma 6 Wayland — Expanded minimized window stack">
-            <div class="shot-media"><img src="screenshots/kde-expanded-stack.png" alt="Sidestage expanded window stack on KDE" /></div>
-            <figcaption><strong>Expanded Stack</strong><span>Pick any window or restore all</span></figcaption>
+          <figure class="shot" data-lightbox-src="screenshots/kde-expanded-stack.png" data-lightbox-caption="KDE Plasma 6 Wayland — Expanded minimized window stack">
+            <button class="shot-btn" type="button" aria-label="Enlarge: expanded window stack on KDE"><img src="screenshots/kde-expanded-stack.png" alt="Sidestage expanded window stack on KDE" loading="lazy" /></button>
+            <figcaption><strong>Expanded stack</strong><span>Pick any window or restore all</span></figcaption>
           </figure>
-
-          <figure class="shot-card reveal-item" style="--d: 220ms" data-lightbox-src="screenshots/kde-light-autohide.png" data-lightbox-caption="KDE Plasma 6 Wayland — Light theme revealed via auto-hide">
-            <div class="shot-media"><img src="screenshots/kde-light-autohide.png" alt="Sidestage KDE light theme auto-hide" /></div>
-            <figcaption><strong>Light · Auto-Hide</strong><span>Reveals cleanly on edge hover</span></figcaption>
+          <figure class="shot" data-lightbox-src="screenshots/kde-light-autohide.png" data-lightbox-caption="KDE Plasma 6 Wayland — Light theme revealed via auto-hide">
+            <button class="shot-btn" type="button" aria-label="Enlarge: KDE light theme with auto-hide"><img src="screenshots/kde-light-autohide.png" alt="Sidestage KDE light theme auto-hide" loading="lazy" /></button>
+            <figcaption><strong>Light · Auto-hide</strong><span>Reveals cleanly on edge hover</span></figcaption>
           </figure>
-
-          <figure class="shot-card reveal-item" style="--d: 290ms" data-lightbox-src="screenshots/gnome.png" data-lightbox-caption="GNOME Shell 51 Wayland — Integrated via the Sidestage Shell extension">
-            <div class="shot-media"><img src="screenshots/gnome.png" alt="Sidestage on GNOME Shell 51" /></div>
+          <figure class="shot" data-lightbox-src="screenshots/gnome.png" data-lightbox-caption="GNOME Shell 51 Wayland — Integrated via the Sidestage Shell extension">
+            <button class="shot-btn" type="button" aria-label="Enlarge: Sidestage on GNOME Shell 51"><img src="screenshots/gnome.png" alt="Sidestage on GNOME Shell 51" loading="lazy" /></button>
             <figcaption><strong>GNOME Shell 51</strong><span>Extension + top-bar menu</span></figcaption>
           </figure>
         </div>
+        <p class="shots-hint">Select a screenshot to enlarge it.</p>
       </div>
     </section>
 
-    <!-- SLIDE 7: Native Integration & Rust Architecture -->
-    <section class="slide" data-title="Architecture" data-index="6">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Under the Hood</span>
-            <h2>Three-crate Rust architecture · Verified per compositor</h2>
-          </div>
+    <!-- Architecture -->
+    <section class="sec paper" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[07]</span><span class="t">Under the hood</span></div>
+          <h2 class="h">Three-crate Rust architecture · Verified per compositor</h2>
         </div>
-
-        <div class="arch-split">
-          <div class="arch-crates reveal-item" style="--d: 100ms">
-            <div class="crate-card">
-              <span class="crate-badge">crates/sidestage</span>
-              <h4>egui / eframe App</h4>
-              <p>Borderless always-on-top sidebar, Settings UI, tray, single-instance guard &amp; auto-hide state machine.</p>
-            </div>
-            <div class="crate-card">
-              <span class="crate-badge">crates/sidestage-core</span>
-              <h4>Pure Core Logic (Zero OS Code)</h4>
-              <p>Atomic JSON config, section/favourite ops, <code>WindowTracker</code> grouping, unified search &amp; <code>.desktop</code> parser.</p>
-            </div>
-            <div class="crate-card">
-              <span class="crate-badge">crates/sidestage-platform</span>
-              <h4>Native OS &amp; Compositor Backends</h4>
-              <p>Unified <code>WindowEvent</code> API over Win32/DWM, KWin Wayland + ScreenShot2, GNOME D-Bus extension &amp; X11/EWMH.</p>
-            </div>
-          </div>
-
-          <div class="platform-mini-grid reveal-item" style="--d: 200ms">
-            <div class="mini-plat">
-              <strong>Windows 10 / 11</strong>
-              <span><code>SetWinEventHook</code> · Live DWM thumbnails · AppBar space reservation</span>
-            </div>
-            <div class="mini-plat">
-              <strong>KDE Plasma 6 (Wayland)</strong>
-              <span><code>plasma_window_management</code> · KWin ScreenShot2 · <code>wlr-layer-shell</code> · No extension</span>
-            </div>
-            <div class="mini-plat">
-              <strong>GNOME 47–51 (Wayland)</strong>
-              <span><code>sidestage@sidestage.app</code> D-Bus extension · <code>paint_to_content</code> · Strut chrome actor</span>
-            </div>
-            <div class="mini-plat">
-              <strong>X11 / EWMH</strong>
-              <span><code>_NET_CLIENT_LIST</code> · Icon + title cards · <code>_NET_WM_STRUT_PARTIAL</code></span>
-            </div>
-          </div>
+        <div class="arch">
+          <ol class="rows rows-tight">
+            <li class="row"><span class="row-n mono">crates/sidestage</span><h3>egui / eframe app</h3><p>Borderless always-on-top sidebar, Settings UI, tray, single-instance guard &amp; auto-hide state machine.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-core</span><h3>Pure core logic (zero OS code)</h3><p>Atomic JSON config, section/favourite ops, <code>WindowTracker</code> grouping, unified search &amp; <code>.desktop</code> parser.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-platform</span><h3>Native OS &amp; compositor backends</h3><p>Unified <code>WindowEvent</code> API over Win32/DWM, KWin Wayland + ScreenShot2, GNOME D-Bus extension &amp; X11/EWMH.</p></li>
+          </ol>
+          <dl class="plat">
+            <div><dt>Windows 10 / 11</dt><dd><code>SetWinEventHook</code> · Live DWM thumbnails · AppBar space reservation</dd></div>
+            <div><dt>KDE Plasma 6 (Wayland)</dt><dd><code>plasma_window_management</code> · KWin ScreenShot2 · <code>wlr-layer-shell</code> · No extension</dd></div>
+            <div><dt>GNOME 47–51 (Wayland)</dt><dd><code>sidestage@sidestage.app</code> D-Bus extension · <code>paint_to_content</code> · Strut chrome actor</dd></div>
+            <div><dt>X11 / EWMH</dt><dd><code>_NET_CLIENT_LIST</code> · Icon + title cards · <code>_NET_WM_STRUT_PARTIAL</code></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 8: Download & Install -->
-    <section class="slide" data-title="Install" data-index="7">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Get Sidestage v0.3.0</span>
-            <h2>Install in under a minute</h2>
-          </div>
-          <div class="os-tabs" role="tablist" aria-label="Operating system selection">
-            <button class="os-tab active" role="tab" aria-selected="true" data-os="windows" type="button">Windows 10 / 11</button>
-            <button class="os-tab" role="tab" aria-selected="false" data-os="linux" type="button">Linux (KDE &amp; GNOME)</button>
-          </div>
+    <!-- Install -->
+    <section class="sec dark" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[08]</span><span class="t">Get Sidestage v0.3.1</span></div>
+          <h2 class="h">Install in under a minute</h2>
         </div>
 
-        <div class="install-box reveal-item" style="--d: 110ms">
-          <!-- Windows -->
-          <div class="os-panel active" data-os-panel="windows">
-            <div class="dl-grid">
-              <div class="dl-card featured">
-                <span class="dl-meta">Recommended · No admin prompt</span>
-                <h3>Windows Installer</h3>
-                <p>User-level install, Start menu shortcuts, optional launch at sign-in.</p>
-                <code>Sidestage-Setup-0.3.0.exe</code>
-                <a href="https://github.com/danny19862025/sidestage/releases/download/v0.3.0/Sidestage-Setup-0.3.0.exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Installer ↓</a>
-              </div>
-              <div class="dl-card">
-                <span class="dl-meta">Zero installation · Single binary</span>
-                <h3>Windows Portable</h3>
-                <p>Drop anywhere and run — ideal for quick trials or portable setups.</p>
-                <code>sidestage-windows-x64-portable.exe</code>
-                <a href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Download Portable ↓</a>
-              </div>
+        <div class="os-tabs" role="tablist" aria-label="Operating system selection">
+          <button class="toggle on os-tab" role="tab" aria-selected="true" data-os="windows" type="button">Windows 10 / 11</button>
+          <button class="toggle os-tab" role="tab" aria-selected="false" data-os="linux" type="button">Linux (KDE &amp; GNOME)</button>
+        </div>
+
+        <div class="os-panel on" data-os-panel="windows" role="tabpanel">
+          <div class="dl-grid">
+            <div class="dl featured">
+              <span class="mono dl-meta">Recommended · No admin prompt</span>
+              <h3>Windows installer</h3>
+              <p>User-level install, Start menu shortcuts, optional launch at sign-in.</p>
+              <code>Sidestage-Setup-0.3.1.exe</code>
+              <a class="btn" href="https://github.com/danny19862025/sidestage/releases/download/v0.3.1/Sidestage-Setup-0.3.1.exe" target="_blank" rel="noopener noreferrer"><span>Download installer</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
             </div>
-            <p class="install-note">
-              <strong>SmartScreen:</strong> Installer is unsigned — click <em>More info → Run anyway</em>. Silent install: <code>Sidestage-Setup-0.3.0.exe /VERYSILENT</code>.
-            </p>
+            <div class="dl">
+              <span class="mono dl-meta">Zero installation · Single binary</span>
+              <h3>Windows portable</h3>
+              <p>Drop anywhere and run — ideal for quick trials or portable setups.</p>
+              <code>sidestage-windows-x64-portable.exe</code>
+              <a class="btn btn-quiet" href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer"><span>Download portable</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
           </div>
+          <p class="note"><strong>SmartScreen:</strong> Installer is unsigned — click <em>More info → Run anyway</em>. Silent install: <code>Sidestage-Setup-0.3.1.exe /VERYSILENT</code>.</p>
+        </div>
 
-          <!-- Linux -->
-          <div class="os-panel" data-os-panel="linux">
-            <div class="distro-pills" role="tablist" aria-label="Linux distribution">
-              <button class="distro-pill active" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
-              <button class="distro-pill" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
-              <button class="distro-pill" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
-              <button class="distro-pill" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
-              <button class="distro-pill" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
-              <button class="distro-pill" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
+        <div class="os-panel" data-os-panel="linux" role="tabpanel" hidden>
+          <div class="distros" role="tablist" aria-label="Linux distribution">
+            <button class="chip on" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span id="distroCmdLabel">1. Arch Linux dependencies (Rust 1.88+)</span>
+              <button class="copy" data-copy-target="distroCode" type="button">Copy</button>
             </div>
-
-            <div class="code-step">
-              <div class="code-head">
-                <span id="distroCmdLabel">1. Arch Linux dependencies (Rust 1.88+)</span>
-                <button class="copy-btn" data-copy-target="distroCode" type="button">Copy</button>
-              </div>
-              <pre><code id="distroCode">sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
+            <pre><code id="distroCode">sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
 rustup default stable</code></pre>
-            </div>
-
-            <div class="code-step">
-              <div class="code-head">
-                <span>2. Clone (or update), build &amp; install for your user (no root)</span>
-                <button class="copy-btn" data-copy-target="linuxInstallCode" type="button">Copy</button>
-              </div>
-              <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi && sidestage/scripts/install-linux.sh'</code></pre>
-            </div>
-            <p class="install-note">
-              <strong>Post-install:</strong> Ensure <code>~/.local/bin</code> is in your <code>PATH</code>. On GNOME Wayland, log out and back in once so the extension loads.
-            </p>
           </div>
+          <div class="code">
+            <div class="code-head">
+              <span>2. Clone (or update), build &amp; install for your user (no root)</span>
+              <button class="copy" data-copy-target="linuxInstallCode" type="button">Copy</button>
+            </div>
+            <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi &amp;&amp; sidestage/scripts/install-linux.sh'</code></pre>
+          </div>
+          <p class="note"><strong>Post-install:</strong> Ensure <code>~/.local/bin</code> is in your <code>PATH</code>. On GNOME Wayland, log out and back in once so the extension loads.</p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 9: More Apps by Danny -->
-    <section class="slide" data-title="More Apps" data-index="8">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">More by Danny</span>
-            <h2>Find more apps I built</h2>
-          </div>
-          <p class="dma-deck-lead">Free, open-source apps with their own websites &mdash; starting with the desktop companions that pair best with Sidestage.</p>
+    <!-- More apps -->
+    <section class="sec paper" id="more">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[09]</span><span class="t">More by Danny</span></div>
+          <h2 class="h">Find more apps I built</h2>
+          <p class="sec-lead">Free, open-source apps with their own websites — starting with the desktop companions that pair best with Sidestage.</p>
         </div>
 
-        <div class="dma-group reveal-item" style="--d: 60ms">
-          <div class="dma-group-head">
-            <span class="dma-group-label"><span class="dma-related-dot" aria-hidden="true"></span>Related &middot; Desktop Companions</span>
-            <span class="dma-group-sub">Quiet native widgets that pair right alongside Sidestage</span>
-          </div>
-          <div class="dma-grid">
-            <article class="dma-card is-related reveal-item" style="--d: 95ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
-                <p>Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+        <h3 class="group-head"><span class="mono">Related · Desktop companions</span><span>Quiet native widgets that pair right alongside Sidestage</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch <span aria-hidden="true">↗</span></a><p>Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still <span aria-hidden="true">↗</span></a><p>Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor <span aria-hidden="true">↗</span></a><p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
 
-            <article class="dma-card is-related reveal-item" style="--d: 130ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h3>
-                <p>Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card is-related reveal-item" style="--d: 165ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
-                <p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="dma-group reveal-item" style="--d: 140ms">
-          <div class="dma-group-head">
-            <span class="dma-group-label">More Apps &amp; Websites</span>
-            <span class="dma-group-sub">File tools, Linux utilities, and system configurations</span>
-          </div>
-          <div class="dma-grid">
-            <article class="dma-card reveal-item" style="--d: 175ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-                <span class="dma-badge">Files</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
-                <p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 200ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-emerald" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
-                <span class="dma-badge">Converter</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
-                <p>Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span><span class="dma-chip">Windows</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 225ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-                <span class="dma-badge">Launcher</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
-                <p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 250ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
-                <span class="dma-badge">System</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
-                <p>Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Arch Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 275ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-                <span class="dma-badge">Dotfiles</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a></h3>
-                <p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">NixOS</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card dma-card-all reveal-item" style="--d: 300ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
-                <span class="dma-badge">@danny19862025</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a></h3>
-                <p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Open Source</span></div>
-                <div class="dma-links">
-                  <span class="dma-visit" aria-hidden="true">Explore &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+        <h3 class="group-head"><span class="mono">More apps &amp; websites</span><span>File tools, Linux utilities, and system configurations</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager <span aria-hidden="true">↗</span></a><p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel <span aria-hidden="true">↗</span></a><p>Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p><span class="app-os mono">Linux · Windows</span><a class="app-gh" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight <span aria-hidden="true">↗</span></a><p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p><span class="app-os mono">Linux</span><a class="app-gh" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy <span aria-hidden="true">↗</span></a><p>Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p><span class="app-os mono">Arch Linux</span><a class="app-gh" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles <span aria-hidden="true">↗</span></a><p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p><span class="app-os mono">NixOS · Linux</span><a class="app-gh" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All projects on GitHub <span aria-hidden="true">↗</span></a><p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p><span class="app-os mono">@danny19862025</span></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <!-- Floating Reveal Bottom Dock HUD -->
-  <nav class="deck-hud" aria-label="Slide deck controls">
-    <button class="hud-btn" id="prevSlideBtn" type="button" title="Previous slide (←)" aria-label="Previous slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-
-    <button class="hud-play-btn playing" id="autoSlideToggle" type="button" title="Toggle Auto-Slide (Space)" aria-label="Pause auto-slide">
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
-      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
-      <span id="autoSlideStatus">Auto</span>
-    </button>
-
-    <button class="hud-speed-btn" id="speedBtn" type="button" title="Change auto-slide interval">7s</button>
-
-    <div class="hud-dots" id="hudDots" role="tablist" aria-label="Jump to slide"></div>
-
-    <button class="hud-btn" id="nextSlideBtn" type="button" title="Next slide (→)" aria-label="Next slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
-  </nav>
-
-  <!-- Slide Overview Grid Modal -->
-  <div class="overview-modal" id="overviewModal" hidden role="dialog" aria-modal="true" aria-label="Slide overview">
-    <div class="overview-head">
-      <h3>Slide Overview <span class="overview-hint">Press Esc or O to close</span></h3>
-      <button class="icon-btn" id="overviewCloseBtn" type="button" aria-label="Close overview">×</button>
+  <footer class="foot dark">
+    <div class="wrap foot-row">
+      <span class="brand"><img src="assets/sidestage.svg" alt="" width="20" height="20" /><span>Sidestage</span></span>
+      <nav class="foot-nav" aria-label="Project links">
+        <a href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/danny19862025/sidestage/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/danny19862025/sidestage/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+      </nav>
+      <span class="mono foot-meta">MIT licence · Built in Rust &amp; egui</span>
     </div>
-    <div class="overview-grid" id="overviewGrid"></div>
-  </div>
+  </footer>
 
-  <!-- Screenshot Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-content">
+    <figure class="lightbox-content">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
       <img id="lightboxImg" src="" alt="" />
-      <p id="lightboxCaption"></p>
-    </div>
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
   </div>
 
-  <script src="app.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

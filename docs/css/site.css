@@ -1,0 +1,393 @@
+/* Base, layout and shared parts. Tokens: tokens.css (kyma@1.0.0). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--ky-bar);
+}
+
+body {
+  margin: 0;
+  background: var(--ky-paper);
+  color: var(--ky-ink);
+  font-family: var(--ky-font-head);
+  font-size: var(--ky-text);
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+kbd,
+.mono {
+  font-family: var(--ky-font-mono);
+}
+
+code {
+  font-size: 0.88em;
+  padding: 0.05em 0.35em;
+  background: rgba(5, 5, 5, 0.06);
+}
+
+kbd {
+  font-size: 0.82em;
+  padding: 0.1em 0.45em;
+  border: var(--ky-hair) solid currentColor;
+  border-bottom-width: var(--ky-rule);
+}
+
+:focus-visible {
+  outline: var(--ky-focus) solid var(--ky-lime);
+  outline-offset: 3px;
+}
+
+.paper :focus-visible {
+  outline-color: var(--ky-ink);
+}
+
+.skip {
+  position: absolute;
+  left: var(--ky-pad);
+  top: -60px;
+  z-index: 50;
+  padding: 10px 14px;
+  background: var(--ky-lime);
+  color: var(--ky-ink);
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  text-transform: uppercase;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--ky-max) + var(--ky-pad) * 2);
+  margin: 0 auto;
+  padding: 0 var(--ky-pad);
+}
+
+/* The four-column grid, drawn once over every section. */
+.gridlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gridlines .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 100%;
+}
+
+.gridlines i {
+  border-left: var(--ky-hair) solid var(--ky-line);
+}
+
+.gridlines i:last-child {
+  border-right: var(--ky-hair) solid var(--ky-line);
+}
+
+/* Panels sit above the grid so its hairlines never cross product UI. */
+.desktop-frame,
+.shot-btn,
+.dl,
+.code {
+  position: relative;
+  z-index: 2;
+}
+
+.sec {
+  position: relative;
+  padding: var(--ky-sec) 0;
+}
+
+.dark {
+  background: var(--ky-ink);
+  color: var(--ky-paper);
+}
+
+.paper {
+  background: var(--ky-paper);
+  color: var(--ky-ink);
+}
+
+/* Header: paper text blended with "difference" so it reads on both grounds. */
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--ky-bar);
+  color: var(--ky-paper);
+  mix-blend-mode: difference;
+}
+
+/* Monochrome in the blended header, so it inverts cleanly instead of
+   turning the purple mark green on paper. */
+.top .brand img {
+  filter: grayscale(1) brightness(0.9) contrast(1.4);
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.top-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.top-nav a,
+.top-gh,
+.foot-nav a {
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  text-transform: uppercase;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 var(--ky-hair);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.top-nav a:hover,
+.top-gh:hover,
+.foot-nav a:hover {
+  background-size: 100% var(--ky-hair);
+}
+
+.top-gh {
+  justify-self: end;
+}
+
+/* Type */
+.h {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--ky-h2);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--ky-display);
+}
+
+.b {
+  color: var(--ky-lime);
+}
+
+.lbl {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dark .lbl .n {
+  color: var(--ky-lime);
+}
+
+.paper .lbl .n {
+  color: var(--ky-ink);
+  box-shadow: inset 0 calc(-1 * var(--ky-rule)) var(--ky-lime);
+}
+
+.dark .lbl .t {
+  color: var(--ky-g2);
+}
+
+.paper .lbl .t {
+  color: var(--ky-g1);
+}
+
+.lead,
+.sec-lead {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--ky-lead);
+  line-height: 1.5;
+}
+
+.dark .lead,
+.dark .sec-lead {
+  color: var(--ky-g2);
+}
+
+.paper .sec-lead {
+  color: var(--ky-g1);
+}
+
+.lead strong {
+  color: var(--ky-paper);
+  font-weight: 600;
+}
+
+/* Buttons: a square panel bar with a lime underline that fills on hover. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 50px;
+  padding: 0 18px;
+  background: var(--ky-panel);
+  color: var(--ky-paper);
+  box-shadow: inset 0 calc(-1 * var(--ky-rule)) var(--ky-lime);
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ky-lime);
+  transform: translateY(100%);
+  transition: transform var(--ky-dur-fill) var(--ky-ease-wipe);
+}
+
+.btn:hover {
+  color: var(--ky-ink);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn-quiet {
+  box-shadow: inset 0 calc(-1 * var(--ky-hair)) var(--ky-g1);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.sq {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: var(--ky-hair) solid currentColor;
+  transition: background-color var(--ky-dur-hover) var(--ky-ease-wipe), color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.link:hover .sq {
+  background: var(--ky-lime);
+  color: var(--ky-ink);
+}
+
+/* Square toggles and chips. */
+.toggle,
+.chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: var(--ky-hair) solid var(--ky-line-dark);
+  background: transparent;
+  color: var(--ky-g2);
+  font-family: var(--ky-font-mono);
+  font-size: var(--ky-ui);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--ky-dur-hover) var(--ky-ease-wipe), color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.toggle:hover,
+.chip:hover {
+  color: var(--ky-paper);
+}
+
+.toggle.on,
+.chip.on {
+  background: var(--ky-paper);
+  border-color: var(--ky-paper);
+  color: var(--ky-ink);
+  box-shadow: inset 0 calc(-1 * var(--ky-rule)) var(--ky-lime);
+}
+
+@media (max-width: 980px) {
+  .gridlines .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .gridlines i:not(:first-child) {
+    display: none;
+  }
+
+  .gridlines i:first-child {
+    border-right: var(--ky-hair) solid var(--ky-line);
+  }
+
+  .top-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .top-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
