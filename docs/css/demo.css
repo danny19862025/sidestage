@@ -1,0 +1,344 @@
+/* The interactive sidebar demo. The sidebar mock uses the real app's own
+   colours (its dark/light palettes and blue accent), since it depicts the
+   product; everything around it follows the page tokens. */
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.desktop-frame {
+  --app-accent: #7aa2ff;
+  position: relative;
+  display: flex;
+  gap: 14px;
+  height: min(540px, calc(100vh - 220px));
+  min-height: 420px;
+  padding: 14px;
+  overflow: hidden;
+  border: var(--ky-hair) solid var(--ky-line-dark);
+  background:
+    linear-gradient(var(--ky-line) 1px, transparent 1px) 0 0 / 100% 48px,
+    #0b0c0a;
+}
+
+.desktop-frame[data-edge="right"] {
+  flex-direction: row-reverse;
+}
+
+.edge-hotspot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 15;
+  display: none;
+  width: 24px;
+}
+
+.desktop-frame[data-edge="left"] .edge-hotspot {
+  left: 0;
+}
+
+.desktop-frame[data-edge="right"] .edge-hotspot {
+  right: 0;
+}
+
+.desktop-frame[data-autohide="true"] .edge-hotspot {
+  display: block;
+}
+
+.sim-sidebar {
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 236px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  transition: transform var(--ky-dur-fill) var(--ky-ease-wipe), background-color var(--ky-dur-hover) var(--ky-ease-wipe), color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.desktop-frame[data-sidebar-theme="dark"] .sim-sidebar {
+  background: #16171e;
+  color: #ecedf2;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.desktop-frame[data-sidebar-theme="light"] .sim-sidebar {
+  --app-accent: #3468e8;
+  background: #f6f7fc;
+  color: #181b24;
+  box-shadow: inset 0 0 0 1px rgba(20, 30, 60, 0.1);
+}
+
+.desktop-frame[data-autohide="true"] .sim-sidebar {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+}
+
+.desktop-frame[data-autohide="true"][data-edge="left"] .sim-sidebar {
+  left: 14px;
+  transform: translateX(calc(-100% - 20px));
+}
+
+.desktop-frame[data-autohide="true"][data-edge="right"] .sim-sidebar {
+  right: 14px;
+  transform: translateX(calc(100% + 20px));
+}
+
+.desktop-frame[data-autohide="true"].autohide-revealed .sim-sidebar {
+  transform: translateX(0);
+}
+
+.sim-header,
+.sim-min-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+
+.sim-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sim-header-icons {
+  display: flex;
+  gap: 2px;
+}
+
+.sim-icon-btn,
+.sim-search-clear {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sim-icon-btn:hover,
+.sim-app-btn:hover {
+  background: rgba(128, 140, 180, 0.16);
+}
+
+.sim-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sim-search-wrap {
+  position: relative;
+}
+
+.sim-search-wrap[hidden] {
+  display: none;
+}
+
+.sim-search-input {
+  width: 100%;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid rgba(128, 140, 180, 0.35);
+  border-radius: 8px;
+  background: rgba(128, 140, 180, 0.1);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+.sim-search-input:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 0;
+}
+
+.sim-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+}
+
+.sim-scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sim-section {
+  margin-bottom: 4px;
+}
+
+.sim-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.sim-chevron {
+  display: inline-block;
+  transition: transform var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.sim-section.collapsed .sim-chevron {
+  transform: rotate(-90deg);
+}
+
+.sim-section-count {
+  opacity: 0.55;
+}
+
+.sim-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+}
+
+.sim-section.collapsed .sim-apps-grid {
+  display: none;
+}
+
+.sim-app-btn {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sim-app-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sim-app-name {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.sim-divider {
+  height: 1px;
+  margin: 6px 4px;
+  background: rgba(128, 140, 180, 0.2);
+}
+
+.sim-min-header {
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sim-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--app-accent) 22%, transparent);
+  color: var(--app-accent);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sim-min-list {
+  display: grid;
+  gap: 8px;
+}
+
+.sim-min-card {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid rgba(128, 140, 180, 0.22);
+  border-radius: 10px;
+  background: rgba(128, 140, 180, 0.08);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ky-dur-hover) var(--ky-ease-wipe);
+}
+
+.sim-min-card:hover {
+  border-color: var(--app-accent);
+}
+
+/* A miniature window: a title bar and a few lines of content. */
+.sim-min-thumb {
+  height: 54px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55) 0 0) 10px 18px / 46% 3px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.35) 0 0) 10px 26px / 62% 3px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.35) 0 0) 10px 34px / 38% 3px no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.28) 0 0) 0 0 / 100% 10px no-repeat,
+    var(--tone);
+}
+
+.sim-min-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.sim-min-title span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sim-min-empty {
+  padding: 10px 4px;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+@media (max-width: 680px) {
+  .desktop-frame {
+    height: 560px;
+  }
+
+  .sim-sidebar {
+    width: 200px;
+  }
+
+  .sim-desktop {
+    display: none;
+  }
+
+  .desktop-frame[data-autohide="true"] .sim-desktop {
+    display: flex;
+  }
+}
