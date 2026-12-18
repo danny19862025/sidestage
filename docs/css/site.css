@@ -105,6 +105,15 @@ kbd {
   border-right: var(--ky-hair) solid var(--ky-line);
 }
 
+/* Panels sit above the grid so its hairlines never cross product UI. */
+.desktop-frame,
+.shot-btn,
+.dl,
+.code {
+  position: relative;
+  z-index: 2;
+}
+
 .sec {
   position: relative;
   padding: var(--ky-sec) 0;

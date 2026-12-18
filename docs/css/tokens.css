@@ -1,5 +1,6 @@
-/* Design tokens: InstaLanding design system KYMA, kyma@1.0.0 (MIT)
-   https://instalanding.ai/systems/kyma/specimen.html
+/* Design tokens: InstaLanding design system KYMA, kyma@1.0.0
+   Source: InstaLanding.ai (https://instalanding.ai), released under the MIT
+   License. Specimen: https://instalanding.ai/systems/kyma/specimen.html
    Vendored subset. Lime is a signal on dark grounds only: on paper it
    fails contrast, so there it is used for rules and markers, never text. */
 :root {
