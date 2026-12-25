@@ -25,27 +25,27 @@
 
   const distroCommands = {
     arch: {
-      label: '1. Arch Linux dependencies (Rust 1.88+)',
+      label: tr('1. Arch Linux dependencies (Rust 1.88+)'),
       cmd: 'sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11\nrustup default stable',
     },
     debian: {
-      label: '1. Debian / Ubuntu / Linux Mint dependencies',
+      label: tr('1. Debian / Ubuntu / Linux Mint dependencies'),
       cmd: 'sudo apt install build-essential git curl pkg-config libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     fedora: {
-      label: '1. Fedora dependencies',
+      label: tr('1. Fedora dependencies'),
       cmd: 'sudo dnf install gcc gcc-c++ make git curl pkgconf-pkg-config libxkbcommon-devel mesa-libGL-devel mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     opensuse: {
-      label: '1. openSUSE dependencies',
+      label: tr('1. openSUSE dependencies'),
       cmd: 'sudo zypper install gcc gcc-c++ make git curl pkg-config libxkbcommon-devel Mesa-libGL-devel Mesa-libEGL-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     gentoo: {
-      label: '1. Gentoo dependencies',
+      label: tr('1. Gentoo dependencies'),
       cmd: 'sudo emerge --ask --noreplace dev-vcs/git net-misc/curl x11-libs/libxkbcommon media-libs/mesa dev-libs/wayland x11-libs/libX11\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
     void: {
-      label: '1. Void Linux dependencies',
+      label: tr('1. Void Linux dependencies'),
       cmd: 'sudo xbps-install -S base-devel git curl pkg-config libxkbcommon-devel MesaLib-devel wayland-devel libX11-devel\ncurl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y\n. "$HOME/.cargo/env"',
     },
   };
@@ -69,13 +69,13 @@
       if (!source) return;
       try {
         await navigator.clipboard.writeText(source.textContent || '');
-        btn.textContent = 'Copied';
+        btn.textContent = tr('Copied');
       } catch (err) {
         console.warn('Clipboard write failed:', err);
-        btn.textContent = 'Select & copy';
+        btn.textContent = tr('Select & copy');
       }
       setTimeout(() => {
-        btn.textContent = 'Copy';
+        btn.textContent = tr('Copy');
       }, 1500);
     });
   });

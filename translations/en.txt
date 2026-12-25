@@ -1,0 +1,175 @@
+1 | Sidestage — Edge sidebar for Windows 11 and Linux
+2 | Sidestage is an edge sidebar for Windows 11 and Linux (KDE Plasma & GNOME): favourite apps in expandable sections, minimized windows as one-click preview cards. Open source, built in Rust.
+3 | Skip to content
+= | Sidestage
+5 | Sidestage home
+6 | Demo
+7 | Features
+8 | Screenshots
+9 | Install
+10 | More apps
+11 | Sections
+= | GitHub
+13 | Edge sidebar · Windows 11 & Linux
+14 | Your desktop,<1/>staged <2>[your way]</2>.
+15 | An edge sidebar inspired by macOS Stage Manager — without hijacking your workflow. Keep <1>favourite apps</1> in expandable sections at the top and <2>minimized windows</2> as one-click preview cards underneath.
+16 | Download v0.3.1
+17 | Install guide <1>→</1>
+18 | <1>Open windows</1>Never hides open windows
+19 | <1>Previews</1>Live DWM & Wayland snapshots
+20 | <1>Focus</1>Zero focus stealing
+21 | <1>Licence</1>MIT · Open source · Rust & egui
+22 | Key facts
+23 | Interactive preview
+24 | Try Sidestage in your browser
+25 | Dark
+26 | Light
+27 | Edge: Left
+28 | Auto-hide: Off
+29 | Demo settings
+30 | Favourites & search
+31 | Organised sections, instant launch, one shortcut
+32 | Favourites stay put whether the app is running or not — arranged cleanly in your own collapsible sections.
+33 | Expandable sections
+34 | Create, rename, reorder, collapse, and delete sections like <1>Games</1>, <2>Coding</2>, <3>Work</3>, and <4>Everyday</4>. Drag favourites to reorder or move between sections.
+35 | Apps, folders & websites
+36 | Add via the installed-apps picker (Start menu / <1>.desktop</1>) or drag shortcuts, <2>.exe</2>, <3>.lnk</3>, folders, and <4>.url</4> files straight onto the sidebar. Batch-open with <5>Launch section</5>.
+37 | Global search shortcut
+38 | Press <1>Ctrl</1>+<2>Alt</2>+<3>Space</3> to search favourites and minimized windows together. Use <4>↑</4>/<5>↓</5>, <6>Enter</6> to launch or restore, and <7>Esc</7> to hand focus right back.
+39 | Minimized windows & behaviour
+40 | One-click previews that stay out of your way
+41 | Sidestage only lists windows you minimize yourself, and steps aside automatically when you go fullscreen.
+42 | Live previews & per-app stacks
+43 | Windows 11 renders <1>live DWM thumbnails</1> right inside the card. KDE Plasma and GNOME capture crisp minimize-time snapshots. Multiple minimized windows from the same app automatically stack — click to expand, or right-click for <2>Restore all windows</2>.
+44 | Pause in fullscreen & zero focus stealing
+45 | When a fullscreen game or video covers the sidebar's monitor, Sidestage hides itself, its edge reveal, and its reserved space. During normal clicks, it never steals keyboard focus from your active app.
+46 | Reserved space or auto-hide
+47 | Reserve screen space so maximized windows stop neatly at the sidebar — or turn on auto-hide so it slides away and reveals smoothly when you point at the left or right edge.
+48 | Tailored appearance & single JSON config
+49 | Adjustable width, icon size, preview height, monitor choice, HiDPI scaling, and light/dark/system themes — persisted atomically in a single <1>config.json</1>.
+50 | Windows 10 / 11
+51 | Native Win32 + live DWM thumbnails
+52 | Sidestage on Windows 11 dark theme
+53 | Enlarge: Windows 11 dark theme
+54 | Dark theme
+55 | Live DWM preview card
+56 | Windows 11 — Dark theme with live DWM preview of a minimized window
+57 | Sidestage on Windows 11 light theme
+58 | Enlarge: Windows 11 light theme
+59 | Light theme
+60 | Matches system palette
+61 | Windows 11 — Light theme matching system appearance
+62 | Sidestage Settings on Windows 11
+63 | Enlarge: Sidestage Settings on Windows 11
+64 | Settings · Favourites & sections
+65 | Add apps, folders, websites, or files
+66 | Windows 11 — Settings window for organising favourites, folders, and websites
+= | Linux
+68 | KDE Plasma 6 Wayland & GNOME Shell 51
+69 | Sidestage on KDE Plasma dark theme
+70 | Enlarge: KDE Plasma dark theme
+71 | KDE Plasma · Stacked
+72 | Exclusive layer-shell zone
+73 | KDE Plasma 6 Wayland — Dark theme with minimized windows stacked per app
+74 | Sidestage expanded window stack on KDE
+75 | Enlarge: expanded window stack on KDE
+76 | Expanded stack
+77 | Pick any window or restore all
+78 | KDE Plasma 6 Wayland — Expanded minimized window stack
+79 | Sidestage KDE light theme auto-hide
+80 | Enlarge: KDE light theme with auto-hide
+81 | Light · Auto-hide
+82 | Reveals cleanly on edge hover
+83 | KDE Plasma 6 Wayland — Light theme revealed via auto-hide
+84 | Sidestage on GNOME Shell 51
+85 | Enlarge: Sidestage on GNOME Shell 51
+= | GNOME Shell 51
+87 | Extension + top-bar menu
+88 | GNOME Shell 51 Wayland — Integrated via the Sidestage Shell extension
+89 | Select a screenshot to enlarge it.
+90 | Under the hood
+91 | Three-crate Rust architecture · Verified per compositor
+= | crates/sidestage
+93 | egui / eframe app
+94 | Borderless always-on-top sidebar, Settings UI, tray, single-instance guard & auto-hide state machine.
+= | crates/sidestage-core
+96 | Pure core logic (zero OS code)
+97 | Atomic JSON config, section/favourite ops, <1>WindowTracker</1> grouping, unified search & <2>.desktop</2> parser.
+= | crates/sidestage-platform
+99 | Native OS & compositor backends
+100 | Unified <1>WindowEvent</1> API over Win32/DWM, KWin Wayland + ScreenShot2, GNOME D-Bus extension & X11/EWMH.
+101 | <1>SetWinEventHook</1> · Live DWM thumbnails · AppBar space reservation
+= | KDE Plasma 6 (Wayland)
+103 | <1>plasma_window_management</1> · KWin ScreenShot2 · <2>wlr-layer-shell</2> · No extension
+= | GNOME 47–51 (Wayland)
+105 | <1>sidestage@sidestage.app</1> D-Bus extension · <2>paint_to_content</2> · Strut chrome actor
+= | X11 / EWMH
+107 | <1>_NET_CLIENT_LIST</1> · Icon + title cards · <2>_NET_WM_STRUT_PARTIAL</2>
+108 | Get Sidestage v0.3.1
+109 | Install in under a minute
+110 | Linux (KDE & GNOME)
+111 | Operating system selection
+112 | Recommended · No admin prompt
+113 | Windows installer
+114 | User-level install, Start menu shortcuts, optional launch at sign-in.
+115 | Download installer
+116 | Zero installation · Single binary
+117 | Windows portable
+118 | Drop anywhere and run — ideal for quick trials or portable setups.
+119 | Download portable
+120 | <1>SmartScreen:</1> Installer is unsigned — click <2>More info → Run anyway</2>. Silent install: <3>Sidestage-Setup-0.3.1.exe /VERYSILENT</3>.
+= | Arch Linux
+= | Debian / Ubuntu
+= | Fedora
+= | openSUSE
+= | Gentoo
+= | Void Linux
+127 | Linux distribution
+128 | 1. Arch Linux dependencies (Rust 1.88+)
+129 | Copy
+130 | 2. Clone (or update), build & install for your user (no root)
+131 | <1>Post-install:</1> Ensure <2>~/.local/bin</2> is in your <3>PATH</3>. On GNOME Wayland, log out and back in once so the extension loads.
+132 | More by Danny
+133 | Find more apps I built
+134 | Free, open-source apps with their own websites — starting with the desktop companions that pair best with Sidestage.
+135 | Related · Desktop companions
+136 | Quiet native widgets that pair right alongside Sidestage
+= | Easy Notch <1>↗</1>
+138 | Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.
+= | Windows · Linux
+= | Still <1>↗</1>
+141 | Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.
+= | Prism Monitor <1>↗</1>
+143 | Always-on-top quiet telemetry widget showing game FPS, CPU & GPU temps, fan speeds, and Bluetooth batteries.
+144 | More apps & websites
+145 | File tools, Linux utilities, and system configurations
+= | Orbit File Manager <1>↗</1>
+147 | Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.
+= | FileWheel <1>↗</1>
+149 | Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.
+= | Linux · Windows
+= | Spotlight <1>↗</1>
+152 | Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.
+= | ArchEasy <1>↗</1>
+154 | Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.
+155 | NixOS & Dotfiles <1>↗</1>
+156 | Declarative NixOS Flakes, Home Manager, Hyprland & GNOME desktop configs, automated backups, and k3s homelab setup.
+157 | NixOS · Linux
+158 | All projects on GitHub <1>↗</1>
+159 | Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.
+= | @danny19862025
+161 | Releases
+162 | Report an issue
+163 | Project links
+164 | MIT licence · Built in Rust & egui
+165 | Close preview
+166 | Screenshot preview
+167 | 1. Debian / Ubuntu / Linux Mint dependencies
+168 | 1. Fedora dependencies
+169 | 1. openSUSE dependencies
+170 | 1. Gentoo dependencies
+171 | 1. Void Linux dependencies
+172 | Copied
+173 | Select & copy
+174 | Edge: Right
+175 | Auto-hide: On

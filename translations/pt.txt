@@ -1,0 +1,149 @@
+1 | Sidestage — Barra de borda para Windows 11 e Linux
+2 | O Sidestage é uma barra de borda para Windows 11 e Linux (KDE Plasma e GNOME): apps favoritos em seções expansíveis e janelas minimizadas como cartões de prévia a um clique. Código aberto, feito em Rust.
+3 | Pular para o conteúdo
+5 | Página inicial do Sidestage
+6 | Demo
+7 | Recursos
+8 | Capturas
+9 | Instalar
+10 | Mais apps
+11 | Seções
+13 | Barra de borda · Windows 11 e Linux
+14 | Sua área de trabalho,<1/>montada <2>[do seu jeito]</2>.
+15 | Uma barra de borda inspirada no Stage Manager do macOS, sem atropelar seu jeito de trabalhar. Tenha seus <1>apps favoritos</1> em seções expansíveis no topo e as <2>janelas minimizadas</2> como cartões de prévia logo abaixo.
+16 | Baixar v0.3.1
+17 | Guia de instalação <1>→</1>
+18 | <1>Janelas abertas</1>Nunca são escondidas
+19 | <1>Prévias</1>Capturas ao vivo com DWM e Wayland
+20 | <1>Foco</1>Não rouba o foco
+21 | <1>Licença</1>MIT · Código aberto · Rust e egui
+22 | Dados principais
+23 | Prévia interativa
+24 | Experimente o Sidestage no navegador
+25 | Escuro
+26 | Claro
+27 | Borda: esquerda
+28 | Ocultar: não
+29 | Ajustes da demo
+30 | Favoritos e busca
+31 | Seções organizadas, abertura imediata, um só atalho
+32 | Os favoritos ficam no lugar, com o app aberto ou não, organizados nas suas próprias seções recolhíveis.
+33 | Seções expansíveis
+34 | Crie, renomeie, reordene, recolha e exclua seções como <1>Games</1>, <2>Coding</2>, <3>Work</3> e <4>Everyday</4>. Arraste favoritos para ordenar ou mudar de seção.
+35 | Apps, pastas e sites
+36 | Adicione pela lista de apps instalados (menu Iniciar / <1>.desktop</1>) ou arraste atalhos, <2>.exe</2>, <3>.lnk</3>, pastas e arquivos <4>.url</4> direto para a barra. Abra uma seção inteira com <5>Launch section</5>.
+37 | Atalho de busca global
+38 | Pressione <1>Ctrl</1>+<2>Alt</2>+<3>Space</3> para buscar em favoritos e janelas minimizadas ao mesmo tempo. Use <4>↑</4>/<5>↓</5>, abra ou restaure com <6>Enter</6> e devolva o foco com <7>Esc</7>.
+39 | Janelas minimizadas e comportamento
+40 | Prévias a um clique que não atrapalham
+41 | O Sidestage só lista as janelas que você mesmo minimiza e sai da frente sozinho em tela cheia.
+42 | Prévias ao vivo e pilhas por app
+43 | O Windows 11 mostra <1>miniaturas DWM ao vivo</1> dentro do cartão. KDE Plasma e GNOME guardam uma captura nítida ao minimizar. Várias janelas do mesmo app se empilham sozinhas: clique para expandir ou clique com o botão direito em <2>Restore all windows</2>.
+44 | Pausa em tela cheia, sem roubar o foco
+45 | Quando um jogo ou vídeo em tela cheia cobre o monitor da barra, o Sidestage se esconde junto com a borda ativa e o espaço reservado. Em cliques normais, nunca tira o foco do teclado do seu app.
+46 | Espaço reservado ou ocultação automática
+47 | Reserve espaço para que as janelas maximizadas parem na barra, ou ligue a ocultação automática para ela sair e reaparecer suavemente quando você aponta para a borda esquerda ou direita.
+48 | Aparência sob medida e um só JSON
+49 | Largura, tamanho dos ícones, altura das prévias, monitor, escala HiDPI e temas claro/escuro/sistema, salvos de forma atômica em um único <1>config.json</1>.
+50 | Windows 10 / 11
+51 | Win32 nativo + miniaturas DWM ao vivo
+52 | Sidestage com tema escuro no Windows 11
+53 | Ampliar: tema escuro no Windows 11
+54 | Tema escuro
+55 | Cartão com prévia DWM ao vivo
+56 | Windows 11 — Tema escuro com prévia DWM ao vivo de uma janela minimizada
+57 | Sidestage com tema claro no Windows 11
+58 | Ampliar: tema claro no Windows 11
+59 | Tema claro
+60 | Combina com o sistema
+61 | Windows 11 — Tema claro combinando com o sistema
+62 | Configurações do Sidestage no Windows 11
+63 | Ampliar: configurações do Sidestage no Windows 11
+64 | Configurações · Favoritos e seções
+65 | Adicione apps, pastas, sites ou arquivos
+66 | Windows 11 — Janela de configurações para organizar favoritos, pastas e sites
+68 | KDE Plasma 6 Wayland e GNOME Shell 51
+69 | Sidestage com tema escuro no KDE Plasma
+70 | Ampliar: tema escuro no KDE Plasma
+71 | KDE Plasma · Empilhadas
+72 | Zona exclusiva de layer-shell
+73 | KDE Plasma 6 Wayland — Tema escuro com janelas minimizadas empilhadas por app
+74 | Pilha de janelas expandida no KDE
+75 | Ampliar: pilha de janelas expandida no KDE
+76 | Pilha expandida
+77 | Escolha uma janela ou restaure todas
+78 | KDE Plasma 6 Wayland — Pilha expandida de janelas minimizadas
+79 | Sidestage com tema claro e ocultação automática no KDE
+80 | Ampliar: tema claro do KDE com ocultação automática
+81 | Claro · Ocultação automática
+82 | Aparece ao apontar para a borda
+83 | KDE Plasma 6 Wayland — Tema claro revelado pela ocultação automática
+84 | Sidestage no GNOME Shell 51
+85 | Ampliar: Sidestage no GNOME Shell 51
+87 | Extensão + menu na barra superior
+88 | GNOME Shell 51 Wayland — Integrado pela extensão Sidestage Shell
+89 | Selecione uma captura para ampliar.
+90 | Por dentro
+91 | Arquitetura Rust com três crates · Verificada em cada compositor
+93 | App egui / eframe
+94 | Barra sem bordas sempre visível, tela de configurações, bandeja, instância única e máquina de estados da ocultação automática.
+96 | Lógica central pura (sem código de sistema)
+97 | Configuração JSON atômica, operações de seções e favoritos, agrupamento <1>WindowTracker</1>, busca unificada e leitor de <2>.desktop</2>.
+99 | Backends nativos de sistema e compositor
+100 | API <1>WindowEvent</1> unificada sobre Win32/DWM, KWin Wayland + ScreenShot2, extensão D-Bus do GNOME e X11/EWMH.
+101 | <1>SetWinEventHook</1> · Miniaturas DWM ao vivo · Reserva de espaço AppBar
+103 | <1>plasma_window_management</1> · KWin ScreenShot2 · <2>wlr-layer-shell</2> · Sem extensão
+105 | Extensão D-Bus <1>sidestage@sidestage.app</1> · <2>paint_to_content</2> · Ator chrome com strut
+107 | <1>_NET_CLIENT_LIST</1> · Cartões com ícone + título · <2>_NET_WM_STRUT_PARTIAL</2>
+108 | Baixe o Sidestage v0.3.1
+109 | Instale em menos de um minuto
+110 | Linux (KDE e GNOME)
+111 | Seleção do sistema operacional
+112 | Recomendado · Sem pedido de administrador
+113 | Instalador para Windows
+114 | Instalação por usuário, atalhos no menu Iniciar e início opcional ao entrar.
+115 | Baixar instalador
+116 | Sem instalação · Um único arquivo
+117 | Versão portátil para Windows
+118 | Coloque em qualquer lugar e execute: ideal para testar ou levar com você.
+119 | Baixar versão portátil
+120 | <1>SmartScreen:</1> o instalador não é assinado; clique em <2>Mais informações → Executar assim mesmo</2>. Instalação silenciosa: <3>Sidestage-Setup-0.3.1.exe /VERYSILENT</3>.
+127 | Distribuição Linux
+128 | 1. Dependências do Arch Linux (Rust 1.88+)
+129 | Copiar
+130 | 2. Clone (ou atualize), compile e instale para o seu usuário (sem root)
+131 | <1>Após instalar:</1> confira se <2>~/.local/bin</2> está no seu <3>PATH</3>. No GNOME Wayland, saia e entre de novo uma vez para carregar a extensão.
+132 | Mais do Danny
+133 | Outros apps que eu criei
+134 | Apps gratuitos e de código aberto com site próprio, começando pelos que combinam melhor com o Sidestage.
+135 | Relacionados · Companheiros de desktop
+136 | Widgets nativos e discretos que combinam com o Sidestage
+138 | Notch para desktop no estilo Dynamic Island com relógio, clima, música atual, timer de foco, notas, área de transferência e mixer por app.
+141 | Widget de relógio discreto e muito personalizável com 16 predefinições, sem telemetria e sem direitos de administrador.
+143 | Widget discreto sempre visível com FPS do jogo, temperatura de CPU e GPU, velocidade das ventoinhas e baterias Bluetooth.
+144 | Mais apps e sites
+145 | Ferramentas de arquivos, utilitários Linux e configurações
+147 | Gerenciador de arquivos rápido e moderno com abas, várias visualizações, busca aproximada instantânea, prévia rápida, temas e pastas trancadas.
+149 | Conversor de arquivos e roda de ferramentas nativa em Rust + GTK 4 com arrastar e soltar, para imagens, áudio, vídeo, documentos e arquivos compactados.
+152 | Lançador nativo e rápido para Linux em Rust + GTK 4: apps, arquivos, cálculos, área de transferência e IA local com um só atalho.
+154 | Navegador de software e gerenciador do sistema em Rust + GTK 4 para Arch Linux: Pacman, AUR, Flatpak, builds do GitHub e backups.
+155 | NixOS e Dotfiles <1>↗</1>
+156 | Configuração declarativa com NixOS Flakes, Home Manager, desktops Hyprland e GNOME, backups automáticos e homelab k3s.
+157 | NixOS · Linux
+158 | Todos os projetos no GitHub <1>↗</1>
+159 | Explore todos os repositórios, versões e próximos experimentos de código aberto no meu perfil do GitHub.
+161 | Versões
+162 | Relatar um problema
+163 | Links do projeto
+164 | Licença MIT · Feito em Rust e egui
+165 | Fechar prévia
+166 | Prévia da captura
+167 | 1. Dependências do Debian / Ubuntu / Linux Mint
+168 | 1. Dependências do Fedora
+169 | 1. Dependências do openSUSE
+170 | 1. Dependências do Gentoo
+171 | 1. Dependências do Void Linux
+172 | Copiado
+173 | Selecione e copie
+174 | Borda: direita
+175 | Ocultar: sim

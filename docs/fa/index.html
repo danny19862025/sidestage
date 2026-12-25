@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidestage — نوار کناری لبهٔ صفحه برای Windows 11 و لینوکس</title>
+  <meta name="description" content="Sidestage نواری در لبهٔ صفحه برای Windows 11 و لینوکس (KDE Plasma و GNOME) است: برنامه‌های محبوب در بخش‌های بازشونده و پنجره‌های کوچک‌شده به شکل کارت پیش‌نمایش با یک کلیک. متن‌باز و ساخته‌شده با Rust." />
+  <link rel="icon" type="image/svg+xml" href="../assets/sidestage.svg" />
+  <link rel="canonical" href="https://danny19862025.github.io/sidestage/fa/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/sidestage/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/sidestage/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/sidestage/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/sidestage/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/sidestage/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/sidestage/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/sidestage/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/sidestage/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/sidestage/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/install.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <link rel="stylesheet" href="../css/demo-window.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+
+  <div class="gridlines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i></div></div>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top" aria-label="صفحهٔ اصلی Sidestage">
+        <img src="../assets/sidestage.svg" alt="" width="24" height="24" />
+        <span>Sidestage</span>
+      </a>
+      <nav class="top-nav" aria-label="بخش‌ها">
+        <a href="#demo">نمایش</a>
+        <a href="#features">امکانات</a>
+        <a href="#screens">تصاویر</a>
+        <a href="#install">نصب</a>
+        <a href="#more">برنامه‌های دیگر</a>
+      </nav>
+      <a class="top-gh" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <div class="lang-dock"><!-- languages --><details class="lang" translate="no"><summary aria-label="Language: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">فارسی</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages --></div>
+
+  <main id="main">
+    <!-- Hero + working demo -->
+    <section class="sec dark hero" id="top">
+      <div class="wrap">
+        <div class="lbl"><span class="n">[01]</span><span class="t">نوار لبهٔ صفحه · Windows 11 و لینوکس</span></div>
+        <h1 class="h display">دسکتاپ شما،<br />چیده‌شده <span class="b">[به سبک خودتان]</span>.</h1>
+
+        <div class="hero-grid">
+          <p class="lead">نواری در لبهٔ صفحه با الهام از Stage Manager در macOS، بدون به‌هم زدن روال کارتان. <strong>برنامه‌های محبوب</strong> را در بخش‌های بازشوندهٔ بالا و <strong>پنجره‌های کوچک‌شده</strong> را به شکل کارت پیش‌نمایش زیر آن‌ها داشته باشید.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer"><span>دانلود v0.3.1</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="link" href="#install">راهنمای نصب <span class="sq" aria-hidden="true">←</span></a>
+          </div>
+        </div>
+
+        <ul class="facts" aria-label="نکته‌های اصلی">
+          <li><span class="mono">پنجره‌های باز</span>هرگز پنهانشان نمی‌کند</li>
+          <li><span class="mono">پیش‌نمایش</span>تصویر زندهٔ DWM و Wayland</li>
+          <li><span class="mono">فوکوس</span>فوکوس را نمی‌دزدد</li>
+          <li><span class="mono">مجوز</span>MIT · متن‌باز · Rust و egui</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec dark demo-sec" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[02]</span><span class="t">پیش‌نمایش تعاملی</span></div>
+          <h2 class="h">Sidestage را در مرورگر امتحان کنید</h2>
+        </div>
+
+        <div class="demo-controls" role="group" aria-label="تنظیمات نمایش">
+          <button class="toggle on" id="demoDarkBtn" type="button">تیره</button>
+          <button class="toggle" id="demoLightBtn" type="button">روشن</button>
+          <button class="toggle" id="demoEdgeBtn" type="button">لبه: چپ</button>
+          <button class="toggle" id="demoAutohideBtn" type="button">پنهان شدن خودکار: خاموش</button>
+        </div>
+
+        <div class="desktop-frame" id="desktopFrame" translate="no" data-edge="left" data-sidebar-theme="dark" data-autohide="false">
+          <div class="edge-hotspot" id="edgeHotspot" title="Point at the edge to reveal Sidestage"></div>
+
+          <aside class="sim-sidebar" id="simSidebar" aria-label="Interactive Sidestage sidebar demo">
+            <div class="sim-header">
+              <div class="sim-brand">
+                <img src="../assets/sidestage.svg" alt="" width="18" height="18" />
+                <span>Sidestage</span>
+              </div>
+              <div class="sim-header-icons">
+                <button class="sim-icon-btn" id="simSearchToggle" type="button" title="Search (Ctrl+Alt+Space)" aria-label="Toggle search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button class="sim-icon-btn" id="simRestoreAllBtn" type="button" title="Restore all minimized" aria-label="Restore all minimized windows">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-search-wrap" id="simSearchWrap" hidden>
+              <input type="text" id="simSearchInput" class="sim-search-input" placeholder="Search apps &amp; windows…" autocomplete="off" aria-label="Search apps and windows" />
+              <button class="sim-search-clear" id="simSearchClear" type="button" aria-label="Clear search">×</button>
+            </div>
+
+            <div class="sim-scroll">
+              <div id="simSections"></div>
+              <div class="sim-divider"></div>
+              <div class="sim-min-header">
+                <span class="sim-min-label">Minimized</span>
+                <span class="sim-count" id="simMinCount">3</span>
+              </div>
+              <div class="sim-min-list" id="simMinList"></div>
+            </div>
+          </aside>
+
+          <div class="sim-desktop">
+            <div class="sim-window">
+              <div class="sim-win-titlebar">
+                <span class="sim-win-title" id="simActiveTitle">Design notes — Writer</span>
+                <div class="sim-win-controls">
+                  <button class="win-ctrl" id="simMinimizeBtn" type="button" title="Minimize to Sidestage" aria-label="Minimize active window">−</button>
+                  <span class="win-ctrl" aria-hidden="true">□</span>
+                  <span class="win-ctrl" aria-hidden="true">×</span>
+                </div>
+              </div>
+              <div class="sim-win-body" id="simActiveBody">
+                <span class="sim-win-tag" id="simActiveTag">Workspace</span>
+                <h3 id="simActiveHeading">Design notes</h3>
+                <p id="simActiveDesc">Maximized windows respect Sidestage's reserved edge space. Click − above to send this window to the Minimized tray, or click any card to restore it.</p>
+                <button class="sim-action" id="simMinimizeActionBtn" type="button">Minimize this window →</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-toast" id="simToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec paper" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[03]</span><span class="t">محبوب‌ها و جستجو</span></div>
+          <h2 class="h">بخش‌های مرتب، اجرای فوری، یک میان‌بر</h2>
+          <p class="sec-lead">محبوب‌ها، چه برنامه باز باشد چه بسته، سر جایشان می‌مانند و در بخش‌های جمع‌شوندهٔ خودتان مرتب‌اند.</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">01</span><h3>بخش‌های بازشونده</h3><p>بخش‌هایی مثل <em>Games</em>، <em>Coding</em>، <em>Work</em> و <em>Everyday</em> بسازید، نام‌گذاری کنید، جابه‌جا، جمع یا حذف کنید. محبوب‌ها را با کشیدن مرتب کنید یا بین بخش‌ها ببرید.</p></li>
+          <li class="row"><span class="row-n">02</span><h3>برنامه، پوشه و وب‌سایت</h3><p>از فهرست برنامه‌های نصب‌شده (منوی Start / <code>.desktop</code>) اضافه کنید یا میان‌بر، <code>.exe</code>، <code>.lnk</code>، پوشه و <code>.url</code> را مستقیم روی نوار بکشید. با <strong>Launch section</strong> همهٔ یک بخش را باز کنید.</p></li>
+          <li class="row"><span class="row-n">03</span><h3>میان‌بر جستجوی سراسری</h3><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> محبوب‌ها و پنجره‌های کوچک‌شده را با هم جستجو می‌کند. با <kbd>↑</kbd>/<kbd>↓</kbd> حرکت کنید، با <kbd>Enter</kbd> اجرا یا بازیابی کنید و با <kbd>Esc</kbd> فوکوس را برگردانید.</p></li>
+        </ol>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[04]</span><span class="t">پنجره‌های کوچک‌شده و رفتار</span></div>
+          <h2 class="h">پیش‌نمایش با یک کلیک، بدون مزاحمت</h2>
+          <p class="sec-lead">Sidestage فقط پنجره‌هایی را نشان می‌دهد که خودتان کوچک کرده‌اید و هنگام تمام‌صفحه خودش کنار می‌رود.</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">04</span><h3>پیش‌نمایش زنده و دسته‌بندی هر برنامه</h3><p>Windows 11 <strong>تصویر زندهٔ DWM</strong> را داخل کارت نشان می‌دهد. KDE Plasma و GNOME هنگام کوچک کردن تصویری واضح می‌گیرند. چند پنجرهٔ یک برنامه خودکار روی هم دسته می‌شوند؛ کلیک کنید تا باز شوند یا راست‌کلیک کنید و <em>Restore all windows</em> را بزنید.</p></li>
+          <li class="row"><span class="row-n">05</span><h3>توقف در تمام‌صفحه، بدون دزدیدن فوکوس</h3><p>وقتی بازی یا ویدیوی تمام‌صفحه نمایشگرِ نوار را می‌پوشاند، Sidestage خودش، لبهٔ حساس و فضای رزروشده‌اش را پنهان می‌کند. در کلیک‌های معمولی هم هرگز فوکوس صفحه‌کلید را از برنامهٔ فعال نمی‌گیرد.</p></li>
+          <li class="row"><span class="row-n">06</span><h3>فضای رزروشده یا پنهان شدن خودکار</h3><p>فضایی از صفحه را رزرو کنید تا پنجره‌های بزرگ‌شده کنار نوار بایستند، یا پنهان شدن خودکار را روشن کنید تا نوار کنار برود و با رفتن به لبهٔ چپ یا راست نرم ظاهر شود.</p></li>
+          <li class="row"><span class="row-n">07</span><h3>ظاهر دلخواه و یک فایل JSON</h3><p>عرض نوار، اندازهٔ آیکون، ارتفاع پیش‌نمایش، نمایشگر، مقیاس HiDPI و پوستهٔ روشن/تیره/سیستم قابل تنظیم‌اند و یکجا در <code>config.json</code> ذخیره می‌شوند.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="sec dark" id="screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[05]</span><span class="t">Windows 10 / 11</span></div>
+          <h2 class="h">Win32 بومی + تصویر زندهٔ DWM</h2>
+        </div>
+        <div class="shots shots-win">
+          <figure class="shot" data-lightbox-src="../screenshots/windows-dark.png" data-lightbox-caption="Windows 11 — پوستهٔ تیره با پیش‌نمایش زندهٔ DWM از یک پنجرهٔ کوچک‌شده">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: پوستهٔ تیرهٔ Windows 11"><img src="../screenshots/windows-dark.png" alt="Sidestage با پوستهٔ تیره در Windows 11" loading="lazy" /></button>
+            <figcaption><strong>پوستهٔ تیره</strong><span>کارت پیش‌نمایش زندهٔ DWM</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/windows-light.png" data-lightbox-caption="Windows 11 — پوستهٔ روشن هماهنگ با ظاهر سیستم">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: پوستهٔ روشن Windows 11"><img src="../screenshots/windows-light.png" alt="Sidestage با پوستهٔ روشن در Windows 11" loading="lazy" /></button>
+            <figcaption><strong>پوستهٔ روشن</strong><span>هماهنگ با رنگ سیستم</span></figcaption>
+          </figure>
+          <figure class="shot shot-wide" data-lightbox-src="../screenshots/windows-settings.png" data-lightbox-caption="Windows 11 — پنجرهٔ تنظیمات برای مرتب کردن محبوب‌ها، پوشه‌ها و وب‌سایت‌ها">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: تنظیمات Sidestage در Windows 11"><img src="../screenshots/windows-settings.png" alt="تنظیمات Sidestage در Windows 11" loading="lazy" /></button>
+            <figcaption><strong>تنظیمات · محبوب‌ها و بخش‌ها</strong><span>افزودن برنامه، پوشه، وب‌سایت یا فایل</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[06]</span><span class="t">Linux</span></div>
+          <h2 class="h">KDE Plasma 6 Wayland و GNOME Shell 51</h2>
+        </div>
+        <div class="shots shots-linux">
+          <figure class="shot" data-lightbox-src="../screenshots/kde-dark.png" data-lightbox-caption="KDE Plasma 6 Wayland — پوستهٔ تیره با پنجره‌های کوچک‌شدهٔ دسته‌شده بر اساس برنامه">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: پوستهٔ تیرهٔ KDE Plasma"><img src="../screenshots/kde-dark.png" alt="Sidestage با پوستهٔ تیره در KDE Plasma" loading="lazy" /></button>
+            <figcaption><strong>KDE Plasma · دسته‌شده</strong><span>ناحیهٔ اختصاصی layer-shell</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-expanded-stack.png" data-lightbox-caption="KDE Plasma 6 Wayland — دستهٔ بازشدهٔ پنجره‌های کوچک‌شده">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: دستهٔ بازشدهٔ پنجره‌ها در KDE"><img src="../screenshots/kde-expanded-stack.png" alt="دستهٔ بازشدهٔ پنجره‌ها در KDE" loading="lazy" /></button>
+            <figcaption><strong>دستهٔ بازشده</strong><span>یک پنجره را بردارید یا همه را بازیابی کنید</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-light-autohide.png" data-lightbox-caption="KDE Plasma 6 Wayland — پوستهٔ روشن که از حالت پنهان ظاهر شده">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: پوستهٔ روشن KDE با پنهان شدن خودکار"><img src="../screenshots/kde-light-autohide.png" alt="Sidestage با پوستهٔ روشن و پنهان شدن خودکار در KDE" loading="lazy" /></button>
+            <figcaption><strong>روشن · پنهان خودکار</strong><span>با رفتن به لبه نرم ظاهر می‌شود</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/gnome.png" data-lightbox-caption="GNOME Shell 51 Wayland — یکپارچه با افزونهٔ Sidestage Shell">
+            <button class="shot-btn" type="button" aria-label="بزرگ‌نمایی: Sidestage روی GNOME Shell 51"><img src="../screenshots/gnome.png" alt="Sidestage روی GNOME Shell 51" loading="lazy" /></button>
+            <figcaption><strong>GNOME Shell 51</strong><span>افزونه + منوی نوار بالا</span></figcaption>
+          </figure>
+        </div>
+        <p class="shots-hint">روی هر تصویر بزنید تا بزرگ شود.</p>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="sec paper" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[07]</span><span class="t">پشت صحنه</span></div>
+          <h2 class="h">معماری Rust با سه crate · آزموده روی هر compositor</h2>
+        </div>
+        <div class="arch">
+          <ol class="rows rows-tight">
+            <li class="row"><span class="row-n mono">crates/sidestage</span><h3>برنامهٔ egui / eframe</h3><p>نوار همیشه‌روی بدون حاشیه، رابط تنظیمات، سینی سیستم، محافظ تک‌نسخه و منطق پنهان شدن خودکار.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-core</span><h3>منطق خالص هسته (بدون کد سیستم‌عامل)</h3><p>پیکربندی اتمی JSON، عملیات بخش‌ها و محبوب‌ها، گروه‌بندی <code>WindowTracker</code>، جستجوی یکپارچه و خوانندهٔ <code>.desktop</code>.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-platform</span><h3>بک‌اندهای بومی سیستم‌عامل و compositor</h3><p>API یکپارچهٔ <code>WindowEvent</code> روی Win32/DWM، KWin Wayland + ScreenShot2، افزونهٔ D-Bus در GNOME و X11/EWMH.</p></li>
+          </ol>
+          <dl class="plat">
+            <div><dt>Windows 10 / 11</dt><dd><code>SetWinEventHook</code> · تصویر زندهٔ DWM · رزرو فضا با AppBar</dd></div>
+            <div><dt>KDE Plasma 6 (Wayland)</dt><dd><code>plasma_window_management</code> · KWin ScreenShot2 · <code>wlr-layer-shell</code> · بدون افزونه</dd></div>
+            <div><dt>GNOME 47–51 (Wayland)</dt><dd>افزونهٔ D-Bus <code>sidestage@sidestage.app</code> · <code>paint_to_content</code> · عنصر chrome از نوع strut</dd></div>
+            <div><dt>X11 / EWMH</dt><dd><code>_NET_CLIENT_LIST</code> · کارت آیکون + عنوان · <code>_NET_WM_STRUT_PARTIAL</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec dark" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[08]</span><span class="t">دریافت Sidestage v0.3.1</span></div>
+          <h2 class="h">نصب در کمتر از یک دقیقه</h2>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="انتخاب سیستم‌عامل">
+          <button class="toggle on os-tab" role="tab" aria-selected="true" data-os="windows" type="button">Windows 10 / 11</button>
+          <button class="toggle os-tab" role="tab" aria-selected="false" data-os="linux" type="button">لینوکس (KDE و GNOME)</button>
+        </div>
+
+        <div class="os-panel on" data-os-panel="windows" role="tabpanel">
+          <div class="dl-grid">
+            <div class="dl featured">
+              <span class="mono dl-meta">پیشنهادی · بدون نیاز به مدیر</span>
+              <h3>نصب‌کنندهٔ ویندوز</h3>
+              <p>نصب برای کاربر، میان‌بر منوی Start و اجرای اختیاری هنگام ورود.</p>
+              <code>Sidestage-Setup-0.3.1.exe</code>
+              <a class="btn" href="https://github.com/danny19862025/sidestage/releases/download/v0.3.1/Sidestage-Setup-0.3.1.exe" target="_blank" rel="noopener noreferrer"><span>دانلود نصب‌کننده</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="dl">
+              <span class="mono dl-meta">بدون نصب · یک فایل</span>
+              <h3>نسخهٔ قابل حمل ویندوز</h3>
+              <p>هرجا بگذارید و اجرا کنید؛ مناسب امتحان سریع یا استفادهٔ قابل حمل.</p>
+              <code>sidestage-windows-x64-portable.exe</code>
+              <a class="btn btn-quiet" href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer"><span>دانلود نسخهٔ قابل حمل</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <p class="note"><strong>SmartScreen:</strong> نصب‌کننده امضا ندارد؛ <em>More info → Run anyway</em> را بزنید. نصب بی‌صدا: <code>Sidestage-Setup-0.3.1.exe /VERYSILENT</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os-panel="linux" role="tabpanel" hidden>
+          <div class="distros" role="tablist" aria-label="توزیع لینوکس">
+            <button class="chip on" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span id="distroCmdLabel">1. وابستگی‌های Arch Linux ‏(Rust 1.88 به بعد)</span>
+              <button class="copy" data-copy-target="distroCode" type="button">کپی</button>
+            </div>
+            <pre><code id="distroCode">sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
+rustup default stable</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span>2. کلون (یا به‌روزرسانی)، ساخت و نصب برای کاربر خودتان (بدون root)</span>
+              <button class="copy" data-copy-target="linuxInstallCode" type="button">کپی</button>
+            </div>
+            <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi &amp;&amp; sidestage/scripts/install-linux.sh'</code></pre>
+          </div>
+          <p class="note"><strong>پس از نصب:</strong> مطمئن شوید <code>~/.local/bin</code> در <code>PATH</code> شما هست. در GNOME Wayland یک بار خارج و دوباره وارد شوید تا افزونه بارگیری شود.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- More apps -->
+    <section class="sec paper" id="more">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[09]</span><span class="t">کارهای دیگر Danny</span></div>
+          <h2 class="h">برنامه‌های دیگری که ساخته‌ام</h2>
+          <p class="sec-lead">برنامه‌های رایگان و متن‌باز با وب‌سایت خودشان؛ اول همراهان دسکتاپی که کنار Sidestage بهتر جا می‌افتند.</p>
+        </div>
+
+        <h3 class="group-head"><span class="mono">مرتبط · همراهان دسکتاپ</span><span>ویجت‌های بومی و آرام که کنار Sidestage می‌نشینند</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch <span aria-hidden="true">↗</span></a><p>ناچ دسکتاپ به سبک Dynamic Island برای ساعت، آب‌وهوا، آهنگ در حال پخش، تایمر تمرکز، یادداشت، کلیپ‌بورد و میکسر صدای هر برنامه.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still <span aria-hidden="true">↗</span></a><p>ویجت ساعت آرام و بسیار قابل تنظیم با 16 پیش‌تنظیم، بدون ارسال داده و بدون نیاز به دسترسی مدیر.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor <span aria-hidden="true">↗</span></a><p>ویجت آرام و همیشه‌رو برای FPS بازی، دمای CPU و GPU، سرعت فن و باتری بلوتوث.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+
+        <h3 class="group-head"><span class="mono">برنامه‌ها و وب‌سایت‌های دیگر</span><span>ابزارهای فایل، لینوکس و پیکربندی سیستم</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager <span aria-hidden="true">↗</span></a><p>مدیر فایل سریع و مدرن با زبانه، چند نما، جستجوی تقریبی فوری، پیش‌نمایش سریع، پوسته و پوشه‌های قفل‌شده.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel <span aria-hidden="true">↗</span></a><p>مبدل فایل و چرخ ابزار بومی با Rust + GTK 4 و کشیدن و رها کردن، برای تصویر، صدا، ویدیو، سند و آرشیو.</p><span class="app-os mono">Linux · Windows</span><a class="app-gh" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight <span aria-hidden="true">↗</span></a><p>لانچر سریع و بومی لینوکس با Rust + GTK 4 برای برنامه، فایل، محاسبه، سنجاق کلیپ‌بورد و هوش مصنوعی محلی، با یک میان‌بر.</p><span class="app-os mono">Linux</span><a class="app-gh" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy <span aria-hidden="true">↗</span></a><p>مرورگر نرم‌افزار و مدیر سیستم Arch Linux با Rust + GTK 4 برای Pacman، AUR، Flatpak، بیلدهای GitHub و پشتیبان‌گیری.</p><span class="app-os mono">Arch Linux</span><a class="app-gh" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS و Dotfiles <span aria-hidden="true">↗</span></a><p>پیکربندی اعلانی دسکتاپ با NixOS Flakes، Home Manager، Hyprland و GNOME، پشتیبان‌گیری خودکار و آزمایشگاه خانگی k3s.</p><span class="app-os mono">NixOS · Linux</span><a class="app-gh" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">همهٔ پروژه‌ها در GitHub <span aria-hidden="true">↗</span></a><p>همهٔ مخزن‌ها، نسخه‌ها و آزمایش‌های متن‌باز بعدی را در پروفایل GitHub من ببینید.</p><span class="app-os mono">@danny19862025</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot-row">
+      <span class="brand"><img src="../assets/sidestage.svg" alt="" width="20" height="20" /><span>Sidestage</span></span>
+      <nav class="foot-nav" aria-label="پیوندهای پروژه">
+        <a href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/danny19862025/sidestage/releases" target="_blank" rel="noopener noreferrer">نسخه‌ها</a>
+        <a href="https://github.com/danny19862025/sidestage/issues" target="_blank" rel="noopener noreferrer">گزارش مشکل</a>
+      </nav>
+      <span class="mono foot-meta">مجوز MIT · ساخته‌شده با Rust و egui</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="پیش‌نمایش تصویر" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="بستن پیش‌نمایش">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "1. Arch Linux dependencies (Rust 1.88+)": "1. وابستگی‌های Arch Linux ‏(Rust 1.88 به بعد)",
+ "1. Debian / Ubuntu / Linux Mint dependencies": "1. وابستگی‌های Debian / Ubuntu / Linux Mint",
+ "1. Fedora dependencies": "1. وابستگی‌های Fedora",
+ "1. openSUSE dependencies": "1. وابستگی‌های openSUSE",
+ "1. Gentoo dependencies": "1. وابستگی‌های Gentoo",
+ "1. Void Linux dependencies": "1. وابستگی‌های Void Linux",
+ "Copied": "کپی شد",
+ "Select & copy": "انتخاب و کپی",
+ "Copy": "کپی",
+ "Edge: Left": "لبه: چپ",
+ "Edge: Right": "لبه: راست",
+ "Auto-hide: On": "پنهان شدن خودکار: روشن",
+ "Auto-hide: Off": "پنهان شدن خودکار: خاموش"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

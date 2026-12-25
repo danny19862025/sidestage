@@ -222,14 +222,14 @@
   edgeBtn.addEventListener('click', () => {
     const next = frame.dataset.edge === 'left' ? 'right' : 'left';
     frame.dataset.edge = next;
-    edgeBtn.textContent = `Edge: ${next === 'left' ? 'Left' : 'Right'}`;
+    edgeBtn.textContent = next === 'left' ? tr('Edge: Left') : tr('Edge: Right');
   });
   autohideBtn.addEventListener('click', () => {
     const on = frame.dataset.autohide !== 'true';
     frame.dataset.autohide = String(on);
     frame.classList.remove('autohide-revealed');
     autohideBtn.classList.toggle('on', on);
-    autohideBtn.textContent = `Auto-hide: ${on ? 'On' : 'Off'}`;
+    autohideBtn.textContent = on ? tr('Auto-hide: On') : tr('Auto-hide: Off');
   });
 
   const autohideOn = () => frame.dataset.autohide === 'true';

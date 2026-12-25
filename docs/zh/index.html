@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidestage — 适用于 Windows 11 和 Linux 的屏幕边缘侧边栏</title>
+  <meta name="description" content="Sidestage 是适用于 Windows 11 和 Linux（KDE Plasma 和 GNOME）的屏幕边缘侧边栏：常用应用放在可展开的分区中，最小化的窗口变成一键恢复的预览卡片。开源，用 Rust 编写。" />
+  <link rel="icon" type="image/svg+xml" href="../assets/sidestage.svg" />
+  <link rel="canonical" href="https://danny19862025.github.io/sidestage/zh/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/sidestage/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/sidestage/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/sidestage/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/sidestage/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/sidestage/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/sidestage/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/sidestage/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/sidestage/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/sidestage/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/install.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <link rel="stylesheet" href="../css/demo-window.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <div class="gridlines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i></div></div>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top" aria-label="Sidestage 首页">
+        <img src="../assets/sidestage.svg" alt="" width="24" height="24" />
+        <span>Sidestage</span>
+      </a>
+      <nav class="top-nav" aria-label="栏目">
+        <a href="#demo">演示</a>
+        <a href="#features">功能</a>
+        <a href="#screens">截图</a>
+        <a href="#install">安装</a>
+        <a href="#more">更多应用</a>
+      </nav>
+      <a class="top-gh" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <div class="lang-dock"><!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages --></div>
+
+  <main id="main">
+    <!-- Hero + working demo -->
+    <section class="sec dark hero" id="top">
+      <div class="wrap">
+        <div class="lbl"><span class="n">[01]</span><span class="t">边缘侧边栏 · Windows 11 和 Linux</span></div>
+        <h1 class="h display">你的桌面，<br />按<span class="b">[你的方式]</span>布置。</h1>
+
+        <div class="hero-grid">
+          <p class="lead">灵感来自 macOS Stage Manager 的边缘侧边栏，却不会打乱你的工作方式。上方是可展开分区里的<strong>常用应用</strong>，下方是一键预览卡片形式的<strong>最小化窗口</strong>。</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer"><span>下载 v0.3.1</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="link" href="#install">安装指南 <span class="sq" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <ul class="facts" aria-label="要点">
+          <li><span class="mono">打开的窗口</span>从不隐藏</li>
+          <li><span class="mono">预览</span>DWM 和 Wayland 实时快照</li>
+          <li><span class="mono">焦点</span>绝不抢占焦点</li>
+          <li><span class="mono">许可证</span>MIT · 开源 · Rust 和 egui</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec dark demo-sec" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[02]</span><span class="t">互动预览</span></div>
+          <h2 class="h">在浏览器里试用 Sidestage</h2>
+        </div>
+
+        <div class="demo-controls" role="group" aria-label="演示设置">
+          <button class="toggle on" id="demoDarkBtn" type="button">深色</button>
+          <button class="toggle" id="demoLightBtn" type="button">浅色</button>
+          <button class="toggle" id="demoEdgeBtn" type="button">边缘：左</button>
+          <button class="toggle" id="demoAutohideBtn" type="button">自动隐藏：关</button>
+        </div>
+
+        <div class="desktop-frame" id="desktopFrame" translate="no" data-edge="left" data-sidebar-theme="dark" data-autohide="false">
+          <div class="edge-hotspot" id="edgeHotspot" title="Point at the edge to reveal Sidestage"></div>
+
+          <aside class="sim-sidebar" id="simSidebar" aria-label="Interactive Sidestage sidebar demo">
+            <div class="sim-header">
+              <div class="sim-brand">
+                <img src="../assets/sidestage.svg" alt="" width="18" height="18" />
+                <span>Sidestage</span>
+              </div>
+              <div class="sim-header-icons">
+                <button class="sim-icon-btn" id="simSearchToggle" type="button" title="Search (Ctrl+Alt+Space)" aria-label="Toggle search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button class="sim-icon-btn" id="simRestoreAllBtn" type="button" title="Restore all minimized" aria-label="Restore all minimized windows">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-search-wrap" id="simSearchWrap" hidden>
+              <input type="text" id="simSearchInput" class="sim-search-input" placeholder="Search apps &amp; windows…" autocomplete="off" aria-label="Search apps and windows" />
+              <button class="sim-search-clear" id="simSearchClear" type="button" aria-label="Clear search">×</button>
+            </div>
+
+            <div class="sim-scroll">
+              <div id="simSections"></div>
+              <div class="sim-divider"></div>
+              <div class="sim-min-header">
+                <span class="sim-min-label">Minimized</span>
+                <span class="sim-count" id="simMinCount">3</span>
+              </div>
+              <div class="sim-min-list" id="simMinList"></div>
+            </div>
+          </aside>
+
+          <div class="sim-desktop">
+            <div class="sim-window">
+              <div class="sim-win-titlebar">
+                <span class="sim-win-title" id="simActiveTitle">Design notes — Writer</span>
+                <div class="sim-win-controls">
+                  <button class="win-ctrl" id="simMinimizeBtn" type="button" title="Minimize to Sidestage" aria-label="Minimize active window">−</button>
+                  <span class="win-ctrl" aria-hidden="true">□</span>
+                  <span class="win-ctrl" aria-hidden="true">×</span>
+                </div>
+              </div>
+              <div class="sim-win-body" id="simActiveBody">
+                <span class="sim-win-tag" id="simActiveTag">Workspace</span>
+                <h3 id="simActiveHeading">Design notes</h3>
+                <p id="simActiveDesc">Maximized windows respect Sidestage's reserved edge space. Click − above to send this window to the Minimized tray, or click any card to restore it.</p>
+                <button class="sim-action" id="simMinimizeActionBtn" type="button">Minimize this window →</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-toast" id="simToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec paper" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[03]</span><span class="t">收藏与搜索</span></div>
+          <h2 class="h">分区整齐，即点即开，一个快捷键</h2>
+          <p class="sec-lead">无论应用是否在运行，收藏都留在原处，整齐地排在你自己的可折叠分区里。</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">01</span><h3>可展开的分区</h3><p>创建、重命名、排序、折叠和删除 <em>Games</em>、<em>Coding</em>、<em>Work</em>、<em>Everyday</em> 等分区。拖动收藏即可排序或移到其他分区。</p></li>
+          <li class="row"><span class="row-n">02</span><h3>应用、文件夹和网站</h3><p>从已安装应用列表（开始菜单 / <code>.desktop</code>）添加，或把快捷方式、<code>.exe</code>、<code>.lnk</code>、文件夹和 <code>.url</code> 文件直接拖到侧边栏。用 <strong>Launch section</strong> 一次打开整个分区。</p></li>
+          <li class="row"><span class="row-n">03</span><h3>全局搜索快捷键</h3><p>按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> 可同时搜索收藏和最小化窗口。用 <kbd>↑</kbd>/<kbd>↓</kbd> 选择，<kbd>Enter</kbd> 启动或恢复，<kbd>Esc</kbd> 把焦点交还原应用。</p></li>
+        </ol>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[04]</span><span class="t">最小化窗口与行为</span></div>
+          <h2 class="h">一键预览，绝不碍事</h2>
+          <p class="sec-lead">Sidestage 只列出你自己最小化的窗口，进入全屏时会自动让开。</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">04</span><h3>实时预览与按应用堆叠</h3><p>Windows 11 会在卡片中显示 <strong>DWM 实时缩略图</strong>。KDE Plasma 和 GNOME 会在最小化时截取清晰快照。同一应用的多个窗口会自动堆叠：点击展开，或右键选择 <em>Restore all windows</em>。</p></li>
+          <li class="row"><span class="row-n">05</span><h3>全屏时暂停，绝不抢焦点</h3><p>当全屏游戏或视频占满侧边栏所在的显示器时，Sidestage 会隐藏自身、边缘触发区和预留空间。平时点击也绝不会夺走当前应用的键盘焦点。</p></li>
+          <li class="row"><span class="row-n">06</span><h3>预留空间或自动隐藏</h3><p>预留屏幕空间，让最大化窗口整齐地停在侧边栏旁；或开启自动隐藏，让它滑出屏幕，指针移到左侧或右侧边缘时再平滑出现。</p></li>
+          <li class="row"><span class="row-n">07</span><h3>自定义外观，单一 JSON 配置</h3><p>宽度、图标大小、预览高度、显示器、HiDPI 缩放以及浅色/深色/跟随系统主题均可调整，并以原子方式保存在一个 <code>config.json</code> 中。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="sec dark" id="screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[05]</span><span class="t">Windows 10 / 11</span></div>
+          <h2 class="h">原生 Win32 + DWM 实时缩略图</h2>
+        </div>
+        <div class="shots shots-win">
+          <figure class="shot" data-lightbox-src="../screenshots/windows-dark.png" data-lightbox-caption="Windows 11 — 深色主题，带最小化窗口的 DWM 实时预览">
+            <button class="shot-btn" type="button" aria-label="放大：Windows 11 深色主题"><img src="../screenshots/windows-dark.png" alt="Windows 11 深色主题下的 Sidestage" loading="lazy" /></button>
+            <figcaption><strong>深色主题</strong><span>DWM 实时预览卡片</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/windows-light.png" data-lightbox-caption="Windows 11 — 与系统外观一致的浅色主题">
+            <button class="shot-btn" type="button" aria-label="放大：Windows 11 浅色主题"><img src="../screenshots/windows-light.png" alt="Windows 11 浅色主题下的 Sidestage" loading="lazy" /></button>
+            <figcaption><strong>浅色主题</strong><span>与系统配色一致</span></figcaption>
+          </figure>
+          <figure class="shot shot-wide" data-lightbox-src="../screenshots/windows-settings.png" data-lightbox-caption="Windows 11 — 用于整理收藏、文件夹和网站的设置窗口">
+            <button class="shot-btn" type="button" aria-label="放大：Windows 11 上的 Sidestage 设置"><img src="../screenshots/windows-settings.png" alt="Windows 11 上的 Sidestage 设置" loading="lazy" /></button>
+            <figcaption><strong>设置 · 收藏与分区</strong><span>添加应用、文件夹、网站或文件</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[06]</span><span class="t">Linux</span></div>
+          <h2 class="h">KDE Plasma 6 Wayland 和 GNOME Shell 51</h2>
+        </div>
+        <div class="shots shots-linux">
+          <figure class="shot" data-lightbox-src="../screenshots/kde-dark.png" data-lightbox-caption="KDE Plasma 6 Wayland — 深色主题，最小化窗口按应用堆叠">
+            <button class="shot-btn" type="button" aria-label="放大：KDE Plasma 深色主题"><img src="../screenshots/kde-dark.png" alt="KDE Plasma 深色主题下的 Sidestage" loading="lazy" /></button>
+            <figcaption><strong>KDE Plasma · 堆叠</strong><span>独占 layer-shell 区域</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-expanded-stack.png" data-lightbox-caption="KDE Plasma 6 Wayland — 展开的最小化窗口堆叠">
+            <button class="shot-btn" type="button" aria-label="放大：KDE 上展开的窗口堆叠"><img src="../screenshots/kde-expanded-stack.png" alt="KDE 上展开的窗口堆叠" loading="lazy" /></button>
+            <figcaption><strong>展开的堆叠</strong><span>选择某个窗口或全部恢复</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-light-autohide.png" data-lightbox-caption="KDE Plasma 6 Wayland — 从自动隐藏中出现的浅色主题">
+            <button class="shot-btn" type="button" aria-label="放大：KDE 浅色主题与自动隐藏"><img src="../screenshots/kde-light-autohide.png" alt="KDE 浅色主题下自动隐藏的 Sidestage" loading="lazy" /></button>
+            <figcaption><strong>浅色 · 自动隐藏</strong><span>指向边缘即平滑出现</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/gnome.png" data-lightbox-caption="GNOME Shell 51 Wayland — 通过 Sidestage Shell 扩展集成">
+            <button class="shot-btn" type="button" aria-label="放大：GNOME Shell 51 上的 Sidestage"><img src="../screenshots/gnome.png" alt="GNOME Shell 51 上的 Sidestage" loading="lazy" /></button>
+            <figcaption><strong>GNOME Shell 51</strong><span>扩展 + 顶栏菜单</span></figcaption>
+          </figure>
+        </div>
+        <p class="shots-hint">选择截图即可放大。</p>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="sec paper" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[07]</span><span class="t">内部构造</span></div>
+          <h2 class="h">三个 crate 的 Rust 架构 · 在各合成器上逐一验证</h2>
+        </div>
+        <div class="arch">
+          <ol class="rows rows-tight">
+            <li class="row"><span class="row-n mono">crates/sidestage</span><h3>egui / eframe 应用</h3><p>无边框置顶侧边栏、设置界面、托盘、单实例保护和自动隐藏状态机。</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-core</span><h3>纯核心逻辑（无系统代码）</h3><p>原子化 JSON 配置、分区与收藏操作、<code>WindowTracker</code> 分组、统一搜索和 <code>.desktop</code> 解析器。</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-platform</span><h3>原生系统与合成器后端</h3><p>统一的 <code>WindowEvent</code> API，覆盖 Win32/DWM、KWin Wayland + ScreenShot2、GNOME D-Bus 扩展和 X11/EWMH。</p></li>
+          </ol>
+          <dl class="plat">
+            <div><dt>Windows 10 / 11</dt><dd><code>SetWinEventHook</code> · DWM 实时缩略图 · AppBar 空间预留</dd></div>
+            <div><dt>KDE Plasma 6 (Wayland)</dt><dd><code>plasma_window_management</code> · KWin ScreenShot2 · <code>wlr-layer-shell</code> · 无需扩展</dd></div>
+            <div><dt>GNOME 47–51 (Wayland)</dt><dd><code>sidestage@sidestage.app</code> D-Bus 扩展 · <code>paint_to_content</code> · strut chrome actor</dd></div>
+            <div><dt>X11 / EWMH</dt><dd><code>_NET_CLIENT_LIST</code> · 图标 + 标题卡片 · <code>_NET_WM_STRUT_PARTIAL</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec dark" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[08]</span><span class="t">获取 Sidestage v0.3.1</span></div>
+          <h2 class="h">一分钟内装好</h2>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="选择操作系统">
+          <button class="toggle on os-tab" role="tab" aria-selected="true" data-os="windows" type="button">Windows 10 / 11</button>
+          <button class="toggle os-tab" role="tab" aria-selected="false" data-os="linux" type="button">Linux（KDE 和 GNOME）</button>
+        </div>
+
+        <div class="os-panel on" data-os-panel="windows" role="tabpanel">
+          <div class="dl-grid">
+            <div class="dl featured">
+              <span class="mono dl-meta">推荐 · 无管理员提示</span>
+              <h3>Windows 安装程序</h3>
+              <p>按用户安装，带开始菜单快捷方式，可选登录时启动。</p>
+              <code>Sidestage-Setup-0.3.1.exe</code>
+              <a class="btn" href="https://github.com/danny19862025/sidestage/releases/download/v0.3.1/Sidestage-Setup-0.3.1.exe" target="_blank" rel="noopener noreferrer"><span>下载安装程序</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="dl">
+              <span class="mono dl-meta">无需安装 · 单个文件</span>
+              <h3>Windows 便携版</h3>
+              <p>放在任何地方直接运行，适合快速试用或随身携带。</p>
+              <code>sidestage-windows-x64-portable.exe</code>
+              <a class="btn btn-quiet" href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer"><span>下载便携版</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <p class="note"><strong>SmartScreen：</strong>安装程序未签名，请点击<em>更多信息 → 仍要运行</em>。静默安装：<code>Sidestage-Setup-0.3.1.exe /VERYSILENT</code>。</p>
+        </div>
+
+        <div class="os-panel" data-os-panel="linux" role="tabpanel" hidden>
+          <div class="distros" role="tablist" aria-label="Linux 发行版">
+            <button class="chip on" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span id="distroCmdLabel">1. Arch Linux 依赖（Rust 1.88+）</span>
+              <button class="copy" data-copy-target="distroCode" type="button">复制</button>
+            </div>
+            <pre><code id="distroCode">sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
+rustup default stable</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span>2. 克隆（或更新）、构建并安装到你的用户（无需 root）</span>
+              <button class="copy" data-copy-target="linuxInstallCode" type="button">复制</button>
+            </div>
+            <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi &amp;&amp; sidestage/scripts/install-linux.sh'</code></pre>
+          </div>
+          <p class="note"><strong>安装后：</strong>确认 <code>~/.local/bin</code> 在你的 <code>PATH</code> 中。在 GNOME Wayland 上，注销并重新登录一次以加载扩展。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- More apps -->
+    <section class="sec paper" id="more">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[09]</span><span class="t">Danny 的更多作品</span></div>
+          <h2 class="h">看看我做的其他应用</h2>
+          <p class="sec-lead">免费开源、各有网站的应用，先从最适合搭配 Sidestage 的桌面伙伴开始。</p>
+        </div>
+
+        <h3 class="group-head"><span class="mono">相关 · 桌面伙伴</span><span>可与 Sidestage 并肩使用的安静原生小组件</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch <span aria-hidden="true">↗</span></a><p>灵动岛风格的桌面刘海，显示时钟、天气、正在播放、专注计时、便签、剪贴板和按应用混音。</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still <span aria-hidden="true">↗</span></a><p>安静、可深度定制的桌面时钟小组件，16 个预设，无遥测，无需管理员权限。</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor <span aria-hidden="true">↗</span></a><p>始终置顶的安静监测小组件，显示游戏 FPS、CPU 和 GPU 温度、风扇转速和蓝牙电量。</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+
+        <h3 class="group-head"><span class="mono">更多应用与网站</span><span>文件工具、Linux 实用程序和系统配置</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager <span aria-hidden="true">↗</span></a><p>快速现代的文件管理器，带标签页、多种视图、即时模糊搜索、快速预览、主题和加锁文件夹。</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel <span aria-hidden="true">↗</span></a><p>基于 Rust + GTK 4 的原生径向拖放文件转换器和工具转盘，支持图片、音频、视频、文档和压缩包。</p><span class="app-os mono">Linux · Windows</span><a class="app-gh" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight <span aria-hidden="true">↗</span></a><p>基于 Rust + GTK 4 的快速原生 Linux 启动器，一个快捷键即可使用应用、文件、计算、剪贴板和本地 AI。</p><span class="app-os mono">Linux</span><a class="app-gh" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy <span aria-hidden="true">↗</span></a><p>面向 Arch Linux 的 Rust + GTK 4 软件浏览器和系统管理器，涵盖 Pacman、AUR、Flatpak、GitHub 构建和备份。</p><span class="app-os mono">Arch Linux</span><a class="app-gh" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS 与 Dotfiles <span aria-hidden="true">↗</span></a><p>声明式 NixOS Flakes、Home Manager、Hyprland 和 GNOME 桌面配置、自动备份以及 k3s 家庭实验室。</p><span class="app-os mono">NixOS · Linux</span><a class="app-gh" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">GitHub 上的所有项目 <span aria-hidden="true">↗</span></a><p>在我的 GitHub 主页浏览所有仓库、发布版本和即将推出的开源实验。</p><span class="app-os mono">@danny19862025</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot-row">
+      <span class="brand"><img src="../assets/sidestage.svg" alt="" width="20" height="20" /><span>Sidestage</span></span>
+      <nav class="foot-nav" aria-label="项目链接">
+        <a href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/danny19862025/sidestage/releases" target="_blank" rel="noopener noreferrer">版本发布</a>
+        <a href="https://github.com/danny19862025/sidestage/issues" target="_blank" rel="noopener noreferrer">报告问题</a>
+      </nav>
+      <span class="mono foot-meta">MIT 许可证 · 用 Rust 和 egui 构建</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "1. Arch Linux dependencies (Rust 1.88+)": "1. Arch Linux 依赖（Rust 1.88+）",
+ "1. Debian / Ubuntu / Linux Mint dependencies": "1. Debian / Ubuntu / Linux Mint 依赖",
+ "1. Fedora dependencies": "1. Fedora 依赖",
+ "1. openSUSE dependencies": "1. openSUSE 依赖",
+ "1. Gentoo dependencies": "1. Gentoo 依赖",
+ "1. Void Linux dependencies": "1. Void Linux 依赖",
+ "Copied": "已复制",
+ "Select & copy": "选中并复制",
+ "Copy": "复制",
+ "Edge: Left": "边缘：左",
+ "Edge: Right": "边缘：右",
+ "Auto-hide: On": "自动隐藏：开",
+ "Auto-hide: Off": "自动隐藏：关"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

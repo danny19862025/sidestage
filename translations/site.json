@@ -1,0 +1,14 @@
+{
+  "url": "https://danny19862025.github.io/sidestage/",
+  "root": "docs",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "js/site.js",
+    "js/demo.js"
+  ],
+  "attributes": [
+    "data-lightbox-caption"
+  ]
+}

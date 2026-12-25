@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidestage — Barra de borda para Windows 11 e Linux</title>
+  <meta name="description" content="O Sidestage é uma barra de borda para Windows 11 e Linux (KDE Plasma e GNOME): apps favoritos em seções expansíveis e janelas minimizadas como cartões de prévia a um clique. Código aberto, feito em Rust." />
+  <link rel="icon" type="image/svg+xml" href="../assets/sidestage.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400..700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://danny19862025.github.io/sidestage/pt/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/sidestage/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/sidestage/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/sidestage/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/sidestage/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/sidestage/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/sidestage/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/sidestage/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/sidestage/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/sidestage/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/install.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <link rel="stylesheet" href="../css/demo-window.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <div class="gridlines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i></div></div>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top" aria-label="Página inicial do Sidestage">
+        <img src="../assets/sidestage.svg" alt="" width="24" height="24" />
+        <span>Sidestage</span>
+      </a>
+      <nav class="top-nav" aria-label="Seções">
+        <a href="#demo">Demo</a>
+        <a href="#features">Recursos</a>
+        <a href="#screens">Capturas</a>
+        <a href="#install">Instalar</a>
+        <a href="#more">Mais apps</a>
+      </nav>
+      <a class="top-gh" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <div class="lang-dock"><!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Português (Brasil)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Português (Brasil)</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages --></div>
+
+  <main id="main">
+    <!-- Hero + working demo -->
+    <section class="sec dark hero" id="top">
+      <div class="wrap">
+        <div class="lbl"><span class="n">[01]</span><span class="t">Barra de borda · Windows 11 e Linux</span></div>
+        <h1 class="h display">Sua área de trabalho,<br />montada <span class="b">[do seu jeito]</span>.</h1>
+
+        <div class="hero-grid">
+          <p class="lead">Uma barra de borda inspirada no Stage Manager do macOS, sem atropelar seu jeito de trabalhar. Tenha seus <strong>apps favoritos</strong> em seções expansíveis no topo e as <strong>janelas minimizadas</strong> como cartões de prévia logo abaixo.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/danny19862025/sidestage/releases/latest" target="_blank" rel="noopener noreferrer"><span>Baixar v0.3.1</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="link" href="#install">Guia de instalação <span class="sq" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <ul class="facts" aria-label="Dados principais">
+          <li><span class="mono">Janelas abertas</span>Nunca são escondidas</li>
+          <li><span class="mono">Prévias</span>Capturas ao vivo com DWM e Wayland</li>
+          <li><span class="mono">Foco</span>Não rouba o foco</li>
+          <li><span class="mono">Licença</span>MIT · Código aberto · Rust e egui</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec dark demo-sec" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[02]</span><span class="t">Prévia interativa</span></div>
+          <h2 class="h">Experimente o Sidestage no navegador</h2>
+        </div>
+
+        <div class="demo-controls" role="group" aria-label="Ajustes da demo">
+          <button class="toggle on" id="demoDarkBtn" type="button">Escuro</button>
+          <button class="toggle" id="demoLightBtn" type="button">Claro</button>
+          <button class="toggle" id="demoEdgeBtn" type="button">Borda: esquerda</button>
+          <button class="toggle" id="demoAutohideBtn" type="button">Ocultar: não</button>
+        </div>
+
+        <div class="desktop-frame" id="desktopFrame" translate="no" data-edge="left" data-sidebar-theme="dark" data-autohide="false">
+          <div class="edge-hotspot" id="edgeHotspot" title="Point at the edge to reveal Sidestage"></div>
+
+          <aside class="sim-sidebar" id="simSidebar" aria-label="Interactive Sidestage sidebar demo">
+            <div class="sim-header">
+              <div class="sim-brand">
+                <img src="../assets/sidestage.svg" alt="" width="18" height="18" />
+                <span>Sidestage</span>
+              </div>
+              <div class="sim-header-icons">
+                <button class="sim-icon-btn" id="simSearchToggle" type="button" title="Search (Ctrl+Alt+Space)" aria-label="Toggle search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button class="sim-icon-btn" id="simRestoreAllBtn" type="button" title="Restore all minimized" aria-label="Restore all minimized windows">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-search-wrap" id="simSearchWrap" hidden>
+              <input type="text" id="simSearchInput" class="sim-search-input" placeholder="Search apps &amp; windows…" autocomplete="off" aria-label="Search apps and windows" />
+              <button class="sim-search-clear" id="simSearchClear" type="button" aria-label="Clear search">×</button>
+            </div>
+
+            <div class="sim-scroll">
+              <div id="simSections"></div>
+              <div class="sim-divider"></div>
+              <div class="sim-min-header">
+                <span class="sim-min-label">Minimized</span>
+                <span class="sim-count" id="simMinCount">3</span>
+              </div>
+              <div class="sim-min-list" id="simMinList"></div>
+            </div>
+          </aside>
+
+          <div class="sim-desktop">
+            <div class="sim-window">
+              <div class="sim-win-titlebar">
+                <span class="sim-win-title" id="simActiveTitle">Design notes — Writer</span>
+                <div class="sim-win-controls">
+                  <button class="win-ctrl" id="simMinimizeBtn" type="button" title="Minimize to Sidestage" aria-label="Minimize active window">−</button>
+                  <span class="win-ctrl" aria-hidden="true">□</span>
+                  <span class="win-ctrl" aria-hidden="true">×</span>
+                </div>
+              </div>
+              <div class="sim-win-body" id="simActiveBody">
+                <span class="sim-win-tag" id="simActiveTag">Workspace</span>
+                <h3 id="simActiveHeading">Design notes</h3>
+                <p id="simActiveDesc">Maximized windows respect Sidestage's reserved edge space. Click − above to send this window to the Minimized tray, or click any card to restore it.</p>
+                <button class="sim-action" id="simMinimizeActionBtn" type="button">Minimize this window →</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-toast" id="simToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec paper" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[03]</span><span class="t">Favoritos e busca</span></div>
+          <h2 class="h">Seções organizadas, abertura imediata, um só atalho</h2>
+          <p class="sec-lead">Os favoritos ficam no lugar, com o app aberto ou não, organizados nas suas próprias seções recolhíveis.</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">01</span><h3>Seções expansíveis</h3><p>Crie, renomeie, reordene, recolha e exclua seções como <em>Games</em>, <em>Coding</em>, <em>Work</em> e <em>Everyday</em>. Arraste favoritos para ordenar ou mudar de seção.</p></li>
+          <li class="row"><span class="row-n">02</span><h3>Apps, pastas e sites</h3><p>Adicione pela lista de apps instalados (menu Iniciar / <code>.desktop</code>) ou arraste atalhos, <code>.exe</code>, <code>.lnk</code>, pastas e arquivos <code>.url</code> direto para a barra. Abra uma seção inteira com <strong>Launch section</strong>.</p></li>
+          <li class="row"><span class="row-n">03</span><h3>Atalho de busca global</h3><p>Pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> para buscar em favoritos e janelas minimizadas ao mesmo tempo. Use <kbd>↑</kbd>/<kbd>↓</kbd>, abra ou restaure com <kbd>Enter</kbd> e devolva o foco com <kbd>Esc</kbd>.</p></li>
+        </ol>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[04]</span><span class="t">Janelas minimizadas e comportamento</span></div>
+          <h2 class="h">Prévias a um clique que não atrapalham</h2>
+          <p class="sec-lead">O Sidestage só lista as janelas que você mesmo minimiza e sai da frente sozinho em tela cheia.</p>
+        </div>
+        <ol class="rows">
+          <li class="row"><span class="row-n">04</span><h3>Prévias ao vivo e pilhas por app</h3><p>O Windows 11 mostra <strong>miniaturas DWM ao vivo</strong> dentro do cartão. KDE Plasma e GNOME guardam uma captura nítida ao minimizar. Várias janelas do mesmo app se empilham sozinhas: clique para expandir ou clique com o botão direito em <em>Restore all windows</em>.</p></li>
+          <li class="row"><span class="row-n">05</span><h3>Pausa em tela cheia, sem roubar o foco</h3><p>Quando um jogo ou vídeo em tela cheia cobre o monitor da barra, o Sidestage se esconde junto com a borda ativa e o espaço reservado. Em cliques normais, nunca tira o foco do teclado do seu app.</p></li>
+          <li class="row"><span class="row-n">06</span><h3>Espaço reservado ou ocultação automática</h3><p>Reserve espaço para que as janelas maximizadas parem na barra, ou ligue a ocultação automática para ela sair e reaparecer suavemente quando você aponta para a borda esquerda ou direita.</p></li>
+          <li class="row"><span class="row-n">07</span><h3>Aparência sob medida e um só JSON</h3><p>Largura, tamanho dos ícones, altura das prévias, monitor, escala HiDPI e temas claro/escuro/sistema, salvos de forma atômica em um único <code>config.json</code>.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="sec dark" id="screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[05]</span><span class="t">Windows 10 / 11</span></div>
+          <h2 class="h">Win32 nativo + miniaturas DWM ao vivo</h2>
+        </div>
+        <div class="shots shots-win">
+          <figure class="shot" data-lightbox-src="../screenshots/windows-dark.png" data-lightbox-caption="Windows 11 — Tema escuro com prévia DWM ao vivo de uma janela minimizada">
+            <button class="shot-btn" type="button" aria-label="Ampliar: tema escuro no Windows 11"><img src="../screenshots/windows-dark.png" alt="Sidestage com tema escuro no Windows 11" loading="lazy" /></button>
+            <figcaption><strong>Tema escuro</strong><span>Cartão com prévia DWM ao vivo</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/windows-light.png" data-lightbox-caption="Windows 11 — Tema claro combinando com o sistema">
+            <button class="shot-btn" type="button" aria-label="Ampliar: tema claro no Windows 11"><img src="../screenshots/windows-light.png" alt="Sidestage com tema claro no Windows 11" loading="lazy" /></button>
+            <figcaption><strong>Tema claro</strong><span>Combina com o sistema</span></figcaption>
+          </figure>
+          <figure class="shot shot-wide" data-lightbox-src="../screenshots/windows-settings.png" data-lightbox-caption="Windows 11 — Janela de configurações para organizar favoritos, pastas e sites">
+            <button class="shot-btn" type="button" aria-label="Ampliar: configurações do Sidestage no Windows 11"><img src="../screenshots/windows-settings.png" alt="Configurações do Sidestage no Windows 11" loading="lazy" /></button>
+            <figcaption><strong>Configurações · Favoritos e seções</strong><span>Adicione apps, pastas, sites ou arquivos</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="sec-head sec-head-gap">
+          <div class="lbl"><span class="n">[06]</span><span class="t">Linux</span></div>
+          <h2 class="h">KDE Plasma 6 Wayland e GNOME Shell 51</h2>
+        </div>
+        <div class="shots shots-linux">
+          <figure class="shot" data-lightbox-src="../screenshots/kde-dark.png" data-lightbox-caption="KDE Plasma 6 Wayland — Tema escuro com janelas minimizadas empilhadas por app">
+            <button class="shot-btn" type="button" aria-label="Ampliar: tema escuro no KDE Plasma"><img src="../screenshots/kde-dark.png" alt="Sidestage com tema escuro no KDE Plasma" loading="lazy" /></button>
+            <figcaption><strong>KDE Plasma · Empilhadas</strong><span>Zona exclusiva de layer-shell</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-expanded-stack.png" data-lightbox-caption="KDE Plasma 6 Wayland — Pilha expandida de janelas minimizadas">
+            <button class="shot-btn" type="button" aria-label="Ampliar: pilha de janelas expandida no KDE"><img src="../screenshots/kde-expanded-stack.png" alt="Pilha de janelas expandida no KDE" loading="lazy" /></button>
+            <figcaption><strong>Pilha expandida</strong><span>Escolha uma janela ou restaure todas</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/kde-light-autohide.png" data-lightbox-caption="KDE Plasma 6 Wayland — Tema claro revelado pela ocultação automática">
+            <button class="shot-btn" type="button" aria-label="Ampliar: tema claro do KDE com ocultação automática"><img src="../screenshots/kde-light-autohide.png" alt="Sidestage com tema claro e ocultação automática no KDE" loading="lazy" /></button>
+            <figcaption><strong>Claro · Ocultação automática</strong><span>Aparece ao apontar para a borda</span></figcaption>
+          </figure>
+          <figure class="shot" data-lightbox-src="../screenshots/gnome.png" data-lightbox-caption="GNOME Shell 51 Wayland — Integrado pela extensão Sidestage Shell">
+            <button class="shot-btn" type="button" aria-label="Ampliar: Sidestage no GNOME Shell 51"><img src="../screenshots/gnome.png" alt="Sidestage no GNOME Shell 51" loading="lazy" /></button>
+            <figcaption><strong>GNOME Shell 51</strong><span>Extensão + menu na barra superior</span></figcaption>
+          </figure>
+        </div>
+        <p class="shots-hint">Selecione uma captura para ampliar.</p>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="sec paper" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[07]</span><span class="t">Por dentro</span></div>
+          <h2 class="h">Arquitetura Rust com três crates · Verificada em cada compositor</h2>
+        </div>
+        <div class="arch">
+          <ol class="rows rows-tight">
+            <li class="row"><span class="row-n mono">crates/sidestage</span><h3>App egui / eframe</h3><p>Barra sem bordas sempre visível, tela de configurações, bandeja, instância única e máquina de estados da ocultação automática.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-core</span><h3>Lógica central pura (sem código de sistema)</h3><p>Configuração JSON atômica, operações de seções e favoritos, agrupamento <code>WindowTracker</code>, busca unificada e leitor de <code>.desktop</code>.</p></li>
+            <li class="row"><span class="row-n mono">crates/sidestage-platform</span><h3>Backends nativos de sistema e compositor</h3><p>API <code>WindowEvent</code> unificada sobre Win32/DWM, KWin Wayland + ScreenShot2, extensão D-Bus do GNOME e X11/EWMH.</p></li>
+          </ol>
+          <dl class="plat">
+            <div><dt>Windows 10 / 11</dt><dd><code>SetWinEventHook</code> · Miniaturas DWM ao vivo · Reserva de espaço AppBar</dd></div>
+            <div><dt>KDE Plasma 6 (Wayland)</dt><dd><code>plasma_window_management</code> · KWin ScreenShot2 · <code>wlr-layer-shell</code> · Sem extensão</dd></div>
+            <div><dt>GNOME 47–51 (Wayland)</dt><dd>Extensão D-Bus <code>sidestage@sidestage.app</code> · <code>paint_to_content</code> · Ator chrome com strut</dd></div>
+            <div><dt>X11 / EWMH</dt><dd><code>_NET_CLIENT_LIST</code> · Cartões com ícone + título · <code>_NET_WM_STRUT_PARTIAL</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec dark" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[08]</span><span class="t">Baixe o Sidestage v0.3.1</span></div>
+          <h2 class="h">Instale em menos de um minuto</h2>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="Seleção do sistema operacional">
+          <button class="toggle on os-tab" role="tab" aria-selected="true" data-os="windows" type="button">Windows 10 / 11</button>
+          <button class="toggle os-tab" role="tab" aria-selected="false" data-os="linux" type="button">Linux (KDE e GNOME)</button>
+        </div>
+
+        <div class="os-panel on" data-os-panel="windows" role="tabpanel">
+          <div class="dl-grid">
+            <div class="dl featured">
+              <span class="mono dl-meta">Recomendado · Sem pedido de administrador</span>
+              <h3>Instalador para Windows</h3>
+              <p>Instalação por usuário, atalhos no menu Iniciar e início opcional ao entrar.</p>
+              <code>Sidestage-Setup-0.3.1.exe</code>
+              <a class="btn" href="https://github.com/danny19862025/sidestage/releases/download/v0.3.1/Sidestage-Setup-0.3.1.exe" target="_blank" rel="noopener noreferrer"><span>Baixar instalador</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="dl">
+              <span class="mono dl-meta">Sem instalação · Um único arquivo</span>
+              <h3>Versão portátil para Windows</h3>
+              <p>Coloque em qualquer lugar e execute: ideal para testar ou levar com você.</p>
+              <code>sidestage-windows-x64-portable.exe</code>
+              <a class="btn btn-quiet" href="https://github.com/danny19862025/sidestage/releases/latest/download/sidestage-windows-x64-portable.exe" target="_blank" rel="noopener noreferrer"><span>Baixar versão portátil</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <p class="note"><strong>SmartScreen:</strong> o instalador não é assinado; clique em <em>Mais informações → Executar assim mesmo</em>. Instalação silenciosa: <code>Sidestage-Setup-0.3.1.exe /VERYSILENT</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os-panel="linux" role="tabpanel" hidden>
+          <div class="distros" role="tablist" aria-label="Distribuição Linux">
+            <button class="chip on" role="tab" aria-selected="true" data-distro="arch" type="button">Arch Linux</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="debian" type="button">Debian / Ubuntu</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="fedora" type="button">Fedora</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="opensuse" type="button">openSUSE</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="gentoo" type="button">Gentoo</button>
+            <button class="chip" role="tab" aria-selected="false" data-distro="void" type="button">Void Linux</button>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span id="distroCmdLabel">1. Dependências do Arch Linux (Rust 1.88+)</span>
+              <button class="copy" data-copy-target="distroCode" type="button">Copiar</button>
+            </div>
+            <pre><code id="distroCode">sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
+rustup default stable</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head">
+              <span>2. Clone (ou atualize), compile e instale para o seu usuário (sem root)</span>
+              <button class="copy" data-copy-target="linuxInstallCode" type="button">Copiar</button>
+            </div>
+            <pre><code id="linuxInstallCode">sh -c 'if [ -d sidestage/.git ]; then git -C sidestage pull --ff-only; else git clone https://github.com/danny19862025/sidestage; fi &amp;&amp; sidestage/scripts/install-linux.sh'</code></pre>
+          </div>
+          <p class="note"><strong>Após instalar:</strong> confira se <code>~/.local/bin</code> está no seu <code>PATH</code>. No GNOME Wayland, saia e entre de novo uma vez para carregar a extensão.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- More apps -->
+    <section class="sec paper" id="more">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="lbl"><span class="n">[09]</span><span class="t">Mais do Danny</span></div>
+          <h2 class="h">Outros apps que eu criei</h2>
+          <p class="sec-lead">Apps gratuitos e de código aberto com site próprio, começando pelos que combinam melhor com o Sidestage.</p>
+        </div>
+
+        <h3 class="group-head"><span class="mono">Relacionados · Companheiros de desktop</span><span>Widgets nativos e discretos que combinam com o Sidestage</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch <span aria-hidden="true">↗</span></a><p>Notch para desktop no estilo Dynamic Island com relógio, clima, música atual, timer de foco, notas, área de transferência e mixer por app.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still <span aria-hidden="true">↗</span></a><p>Widget de relógio discreto e muito personalizável com 16 predefinições, sem telemetria e sem direitos de administrador.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor <span aria-hidden="true">↗</span></a><p>Widget discreto sempre visível com FPS do jogo, temperatura de CPU e GPU, velocidade das ventoinhas e baterias Bluetooth.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+
+        <h3 class="group-head"><span class="mono">Mais apps e sites</span><span>Ferramentas de arquivos, utilitários Linux e configurações</span></h3>
+        <ul class="apps">
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager <span aria-hidden="true">↗</span></a><p>Gerenciador de arquivos rápido e moderno com abas, várias visualizações, busca aproximada instantânea, prévia rápida, temas e pastas trancadas.</p><span class="app-os mono">Windows · Linux</span><a class="app-gh" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel <span aria-hidden="true">↗</span></a><p>Conversor de arquivos e roda de ferramentas nativa em Rust + GTK 4 com arrastar e soltar, para imagens, áudio, vídeo, documentos e arquivos compactados.</p><span class="app-os mono">Linux · Windows</span><a class="app-gh" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight <span aria-hidden="true">↗</span></a><p>Lançador nativo e rápido para Linux em Rust + GTK 4: apps, arquivos, cálculos, área de transferência e IA local com um só atalho.</p><span class="app-os mono">Linux</span><a class="app-gh" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy <span aria-hidden="true">↗</span></a><p>Navegador de software e gerenciador do sistema em Rust + GTK 4 para Arch Linux: Pacman, AUR, Flatpak, builds do GitHub e backups.</p><span class="app-os mono">Arch Linux</span><a class="app-gh" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS e Dotfiles <span aria-hidden="true">↗</span></a><p>Configuração declarativa com NixOS Flakes, Home Manager, desktops Hyprland e GNOME, backups automáticos e homelab k3s.</p><span class="app-os mono">NixOS · Linux</span><a class="app-gh" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li class="app"><a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">Todos os projetos no GitHub <span aria-hidden="true">↗</span></a><p>Explore todos os repositórios, versões e próximos experimentos de código aberto no meu perfil do GitHub.</p><span class="app-os mono">@danny19862025</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot-row">
+      <span class="brand"><img src="../assets/sidestage.svg" alt="" width="20" height="20" /><span>Sidestage</span></span>
+      <nav class="foot-nav" aria-label="Links do projeto">
+        <a href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/danny19862025/sidestage/releases" target="_blank" rel="noopener noreferrer">Versões</a>
+        <a href="https://github.com/danny19862025/sidestage/issues" target="_blank" rel="noopener noreferrer">Relatar um problema</a>
+      </nav>
+      <span class="mono foot-meta">Licença MIT · Feito em Rust e egui</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Prévia da captura" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar prévia">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "1. Arch Linux dependencies (Rust 1.88+)": "1. Dependências do Arch Linux (Rust 1.88+)",
+ "1. Debian / Ubuntu / Linux Mint dependencies": "1. Dependências do Debian / Ubuntu / Linux Mint",
+ "1. Fedora dependencies": "1. Dependências do Fedora",
+ "1. openSUSE dependencies": "1. Dependências do openSUSE",
+ "1. Gentoo dependencies": "1. Dependências do Gentoo",
+ "1. Void Linux dependencies": "1. Dependências do Void Linux",
+ "Copied": "Copiado",
+ "Select & copy": "Selecione e copie",
+ "Copy": "Copiar",
+ "Edge: Left": "Borda: esquerda",
+ "Edge: Right": "Borda: direita",
+ "Auto-hide: On": "Ocultar: sim",
+ "Auto-hide: Off": "Ocultar: não"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../js/demo.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>
