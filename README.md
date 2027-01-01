@@ -196,32 +196,32 @@ Requires Rust 1.88+ (`rustup` stable).
 
 **1. Install the build dependencies**
 
-Arch Linux:
+<img src="https://cdn.simpleicons.org/archlinux/1793D1" width="16" height="16" alt="" valign="middle" /> **Arch Linux:**
 
 ```bash
 sudo pacman -S --needed base-devel git rustup libxkbcommon mesa wayland libx11
 rustup default stable
 ```
 
-Debian / Ubuntu / Linux Mint / Pop!_OS:
+<img src="https://cdn.simpleicons.org/debian/D70A53" width="16" height="16" alt="" valign="middle" /> **Debian / Ubuntu / Linux Mint / Pop!_OS:**
 
 ```bash
 sudo apt install build-essential git curl pkg-config libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev
 ```
 
-Fedora:
+<img src="https://cdn.simpleicons.org/fedora/51A2DA" width="16" height="16" alt="" valign="middle" /> **Fedora:**
 
 ```bash
 sudo dnf install gcc gcc-c++ make git curl pkgconf-pkg-config libxkbcommon-devel mesa-libGL-devel mesa-libEGL-devel wayland-devel libX11-devel
 ```
 
-openSUSE (Tumbleweed / Leap):
+<img src="https://cdn.simpleicons.org/opensuse/73BA25" width="16" height="16" alt="" valign="middle" /> **openSUSE (Tumbleweed / Leap):**
 
 ```bash
 sudo zypper install gcc gcc-c++ make git curl pkg-config libxkbcommon-devel Mesa-libGL-devel Mesa-libEGL-devel wayland-devel libX11-devel
 ```
 
-Gentoo:
+<img src="https://cdn.simpleicons.org/gentoo/9F92E8" width="16" height="16" alt="" valign="middle" /> **Gentoo:**
 
 ```bash
 sudo emerge --ask --noreplace dev-vcs/git net-misc/curl x11-libs/libxkbcommon media-libs/mesa dev-libs/wayland x11-libs/libX11
@@ -230,7 +230,7 @@ sudo emerge --ask --noreplace dev-vcs/git net-misc/curl x11-libs/libxkbcommon me
 (The compiler and `pkgconf` are already part of Gentoo's base system. Mesa needs
 the `egl` USE flag, which is on by default.)
 
-Void Linux:
+<img src="https://cdn.simpleicons.org/voidlinux/5CB88A" width="16" height="16" alt="" valign="middle" /> **Void Linux:**
 
 ```bash
 sudo xbps-install -S base-devel git curl pkg-config libxkbcommon-devel MesaLib-devel wayland-devel libX11-devel
