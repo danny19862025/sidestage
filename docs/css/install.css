@@ -8,6 +8,38 @@
   margin-bottom: 28px;
 }
 
+.distros .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.distro-icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.distros .chip:hover .distro-icon,
+.distros .chip.on .distro-icon {
+  opacity: 1;
+}
+
+.distros .chip[data-distro="arch"] .distro-icon { color: #1793d1; }
+.distros .chip[data-distro="debian"] .distro-icon { color: #e2366b; }
+.distros .chip[data-distro="fedora"] .distro-icon { color: #51a2da; }
+.distros .chip[data-distro="opensuse"] .distro-icon { color: #73ba25; }
+.distros .chip[data-distro="gentoo"] .distro-icon { color: #9f92e8; }
+.distros .chip[data-distro="void"] .distro-icon { color: #5cb88a; }
+
+.distros .chip.on[data-distro="debian"] .distro-icon { color: #c7094b; }
+.distros .chip.on[data-distro="fedora"] .distro-icon { color: #294172; }
+.distros .chip.on[data-distro="opensuse"] .distro-icon { color: #4d8c14; }
+.distros .chip.on[data-distro="gentoo"] .distro-icon { color: #54487a; }
+.distros .chip.on[data-distro="void"] .distro-icon { color: #2d6a49; }
+
 .dl-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
